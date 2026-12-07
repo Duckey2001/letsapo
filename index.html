@@ -196,6 +196,31 @@
             box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
             position: relative;
             overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Terminal state classes */
+        .terminal-closed {
+            display: none !important;
+        }
+
+        .terminal-minimized {
+            max-height: 50px;
+            overflow: hidden;
+        }
+
+        .terminal-minimized .terminal-body {
+            display: none;
+        }
+
+        .terminal-maximized {
+            max-width: 95vw;
+            max-height: 90vh;
+            margin: 1rem auto;
+        }
+
+        .terminal-maximized .terminal-body {
+            max-height: calc(90vh - 80px);
         }
 
         .terminal-header {
@@ -204,6 +229,8 @@
             padding: 0.8rem 1.5rem;
             background: rgba(0, 0, 0, 0.4);
             border-bottom: 1px solid var(--matrix-green);
+            cursor: default;
+            user-select: none;
         }
 
         .terminal-btn {
@@ -212,6 +239,13 @@
             border-radius: 50%;
             margin-right: 8px;
             cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .terminal-btn:hover {
+            transform: scale(1.2);
+            filter: brightness(1.3);
         }
 
         .btn-red { background: #ff5f56; }
@@ -231,6 +265,21 @@
             min-height: 300px;
             max-height: 500px;
             overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--matrix-green) rgba(0, 0, 0, 0.3);
+        }
+
+        .terminal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .terminal-body::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .terminal-body::-webkit-scrollbar-thumb {
+            background: var(--matrix-green);
+            border-radius: 4px;
         }
 
         .command-line {
@@ -260,6 +309,22 @@
             margin-top: 0.5rem;
             color: rgba(255, 255, 255, 0.8);
             line-height: 1.5;
+        }
+
+        .output-line {
+            margin-bottom: 0.3rem;
+        }
+
+        .error-text {
+            color: #ff5f56;
+        }
+
+        .success-text {
+            color: var(--matrix-green);
+        }
+
+        .info-text {
+            color: var(--neon-blue);
         }
 
         /* === AI ASSISTANT === */
@@ -386,6 +451,93 @@
                 flex-direction: column;
                 align-items: center;
             }
+
+            .terminal-maximized {
+                max-width: 100vw;
+                max-height: 100vh;
+                margin: 0;
+                border-radius: 0;
+            }
+        }
+
+        /* === SECURITY INDICATOR === */
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--matrix-green);
+            border-radius: 20px;
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+            color: var(--matrix-green);
+            margin-top: 0.5rem;
+        }
+
+        .security-badge i {
+            font-size: 0.9rem;
+        }
+
+        /* === ACCESS DENIED OVERLAY === */
+        .access-denied-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .access-denied-overlay.active {
+            display: flex;
+        }
+
+        .access-denied-overlay .icon {
+            font-size: 5rem;
+            color: #ff5f56;
+            animation: pulse 2s infinite;
+        }
+
+        .access-denied-overlay h2 {
+            color: #ff5f56;
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+        }
+
+        .access-denied-overlay p {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .access-denied-overlay button {
+            background: transparent;
+            border: 1px solid var(--matrix-green);
+            color: var(--matrix-green);
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .access-denied-overlay button:hover {
+            background: rgba(0, 255, 136, 0.1);
+            box-shadow: 0 0 15px var(--matrix-green);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
         }
     </style>
 </head>
@@ -401,6 +553,10 @@
                 <p style="color: var(--matrix-green); font-size: 1.2rem; letter-spacing: 2px;">
                    | Software & Websites Developer | Graphic Designer | CYBERSECURITY Professional<br> | ETHICAL HACKER | IT Technician
                 </p>
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure Session • Tools Restricted</span>
+                </div>
             </div>
         </div>
         <nav>
@@ -421,7 +577,7 @@
             <img src="https://www.kali.org/images/kali-logo.svg" alt="Kali Linux Logo" class="kali-logo">
             <h2 class="kali-title">KALI LINUX TOOLSET</h2>
         </div>
-        <p>As a certified Ethical Hacker, I'm proficient with Kali Linux's powerful penetration testing tools:</p>
+        <p>As a certified Ethical Hacker, I'm proficient with Kali Linux's powerful penetration testing tools (educational reference only):</p>
 
         <div class="kali-tools">
             <div class="tool-card" data-tool="metasploit">
@@ -452,12 +608,12 @@
     </section>
 
     <!-- === INTERACTIVE TERMINAL === -->
-    <main class="cyber-main">
+    <main class="cyber-main" id="cyber-main">
         <div class="terminal-header">
-            <div class="terminal-btn btn-red" id="close-terminal"></div>
-            <div class="terminal-btn btn-yellow" id="minimize-terminal"></div>
-            <div class="terminal-btn btn-green" id="maximize-terminal"></div>
-            <div class="terminal-title">root@kali-terminal:~</div>
+            <div class="terminal-btn btn-red" id="close-terminal" title="Close terminal"></div>
+            <div class="terminal-btn btn-yellow" id="minimize-terminal" title="Minimize terminal"></div>
+            <div class="terminal-btn btn-green" id="maximize-terminal" title="Maximize terminal"></div>
+            <div class="terminal-title" id="terminal-title">root@kali-terminal:~</div>
         </div>
         <div class="terminal-body" id="terminal-body">
             <div class="command-line">
@@ -466,15 +622,23 @@
             </div>
             <div class="command-line">
                 <span class="prompt">$</span>
-                <span>Try these commands: <span style="color: var(--neon-blue);">help</span>, <span style="color: var(--neon-blue);">about</span>, <span style="color: var(--neon-blue);">skills</span>, <span style="color: var(--neon-blue);">clear</span>, <span style="color: var(--neon-blue);">tools</span></span>
+                <span>Type <span style="color: var(--neon-blue);">help</span> for available commands. Note: only educational info is shown, no live tool execution.</span>
             </div>
             <div class="command-line">
                 <span class="prompt">$</span>
-                <input type="text" class="command-input" id="command-input" autofocus>
+                <input type="text" class="command-input" id="command-input" autofocus placeholder="Enter a command...">
             </div>
             <div id="command-output"></div>
         </div>
     </main>
+
+    <!-- === ACCESS DENIED OVERLAY === -->
+    <div class="access-denied-overlay" id="access-denied-overlay">
+        <i class="fas fa-shield-alt icon"></i>
+        <h2>ACCESS DENIED</h2>
+        <p id="access-denied-message">This tool is restricted for security reasons. Only educational information is available through the terminal.</p>
+        <button id="access-denied-close">Acknowledge</button>
+    </div>
 
     <!-- === AI ASSISTANT === -->
     <div class="ai-assistant" id="ai-assistant">
@@ -506,6 +670,135 @@
     </footer>
 
     <script>
+        // === SECURITY LAYER ===
+        // Prevent right-click inspection (deterrent only, not foolproof)
+        document.addEventListener('contextmenu', function(e) {
+            // Allow right-click on input fields for normal use
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            e.preventDefault();
+            return false;
+        });
+
+        // Prevent F12 and common devtools shortcuts (deterrent)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' ||
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) ||
+                (e.ctrlKey && e.key === 'U')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // === SECURE COMMAND EXECUTION (WHITELIST ONLY) ===
+        // Only safe, informational commands are allowed. No tool execution.
+        const SAFE_COMMANDS = ['help', 'about', 'skills', 'kali', 'tools', 'contact', 'clear', 'social', 'education', 'security', 'status'];
+        const SAFE_TOOLS = ['metasploit', 'nmap', 'burp', 'wireshark', 'john', 'aircrack'];
+
+        // Blocked patterns that indicate attempted exploitation or harmful commands
+        const BLOCKED_PATTERNS = [
+            /rm\s+-rf/i,
+            /sudo\s+/i,
+            /chmod\s+/i,
+            /chown\s+/i,
+            /wget\s+/i,
+            /curl\s+/i,
+            /nc\s+/i,
+            /netcat/i,
+            /reverse\s*shell/i,
+            /bind\s*shell/i,
+            /payload/i,
+            /exploit\s+/i,
+            /msfconsole/i,
+            /msfvenom/i,
+            /sqlmap/i,
+            /hydra\s+/i,
+            /hashcat/i,
+            /dd\s+if=/i,
+            /mkfs/i,
+            /shutdown/i,
+            /reboot/i,
+            /passwd/i,
+            /ssh\s+/i,
+            /scp\s+/i,
+            /ftp\s+/i,
+            /telnet/i,
+            /python\s+-c/i,
+            /perl\s+-e/i,
+            /bash\s+-i/i,
+            /sh\s+-i/i,
+            /eval\(/i,
+            /exec\(/i,
+            /system\(/i,
+            /popen/i,
+            /subprocess/i,
+            /os\.system/i,
+            /import\s+os/i,
+            /__import__/i,
+            /globals\(\)/i,
+            /locals\(\)/i,
+            /getattr/i,
+            /setattr/i,
+            /delattr/i,
+            /compile\(/i,
+            /breakpoint/i,
+            /\/bin\/sh/i,
+            /\/bin\/bash/i,
+            /\/etc\/passwd/i,
+            /\/etc\/shadow/i,
+            /\/root\//i,
+            /\.\.\//i,
+            /javascript:/i,
+            /data:text\/html/i,
+            /<script/i,
+            /onerror\s*=/i,
+            /onload\s*=/i,
+            /alert\(/i,
+            /prompt\(/i,
+            /confirm\(/i
+        ];
+
+        // Rate limiting
+        let commandTimestamps = [];
+        const RATE_LIMIT_WINDOW = 3000; // 3 seconds
+        const MAX_COMMANDS_PER_WINDOW = 5;
+
+        function isRateLimited() {
+            const now = Date.now();
+            commandTimestamps = commandTimestamps.filter(t => now - t < RATE_LIMIT_WINDOW);
+            if (commandTimestamps.length >= MAX_COMMANDS_PER_WINDOW) {
+                return true;
+            }
+            commandTimestamps.push(now);
+            return false;
+        }
+
+        function sanitizeInput(input) {
+            // Remove any HTML tags, script content, and dangerous characters
+            return input
+                .replace(/<[^>]*>/g, '')
+                .replace(/[<>"'`]/g, '')
+                .replace(/\\/g, '')
+                .trim()
+                .slice(0, 200); // Max length
+        }
+
+        function isBlocked(input) {
+            const normalized = input.toLowerCase().trim();
+            return BLOCKED_PATTERNS.some(pattern => pattern.test(normalized));
+        }
+
+        function showAccessDenied(message) {
+            const overlay = document.getElementById('access-denied-overlay');
+            const msgEl = document.getElementById('access-denied-message');
+            msgEl.textContent = message || 'This action is restricted for security reasons.';
+            overlay.classList.add('active');
+        }
+
+        document.getElementById('access-denied-close').addEventListener('click', function() {
+            document.getElementById('access-denied-overlay').classList.remove('active');
+            document.getElementById('command-input').focus();
+        });
+
         // === BACKGROUND ANIMATION ===
         const canvas = document.getElementById('cyberCanvas');
         const ctx = canvas.getContext('2d');
@@ -611,29 +904,32 @@
         const commandInput = document.getElementById('command-input');
         const commandOutput = document.getElementById('command-output');
         const terminalBody = document.getElementById('terminal-body');
+        const cyberMain = document.getElementById('cyber-main');
 
-        // Terminal commands
+        // Terminal command definitions (informational only)
         const commands = {
             help: {
-                output: `<span style="color: var(--matrix-green);">Available commands:</span><br>
-                • about - My professional background<br>
-                • skills - My technical skills<br>
-                • kali - Kali Linux tools I use<br>
+                output: `<span class="success-text">Available commands:</span><br>
+                • about - Professional background<br>
+                • skills - Technical skills<br>
+                • kali - Kali Linux tools reference<br>
                 • tools - Detailed info about specific tools<br>
                 • contact - How to reach me<br>
                 • clear - Clear terminal<br>
-                • social - My social media links<br>
-                • education - My certifications and education`
+                • social - Social media links<br>
+                • education - Certifications and education<br>
+                • security - Security policy information<br>
+                • status - Terminal security status`
             },
             about: {
-                output: `<span style="color: var(--matrix-green);">About Letsapo Bokang:</span><br>
+                output: `<span class="success-text">About Letsapo Bokang:</span><br>
                 Cybersecurity Specialist | Ethical Hacker | IT Technician<br><br>
                 Passionate about securing digital systems and educating others about cyber threats.<br>
-                Certified Ethical Hacker with extensive experience in penetration testing<br>
+                Certified Ethical Hacker with experience in penetration testing<br>
                 and vulnerability assessment.`
             },
             skills: {
-                output: `<span style="color: var(--matrix-green);">Technical Skills:</span><br>
+                output: `<span class="success-text">Technical Skills:</span><br>
                 • Penetration Testing (Metasploit, Burp Suite)<br>
                 • Network Security (Nmap, Wireshark)<br>
                 • Ethical Hacking Techniques<br>
@@ -643,7 +939,7 @@
                 • Security Compliance & Best Practices`
             },
             kali: {
-                output: `<span style="color: var(--matrix-green);">Kali Linux Expertise:</span><br>
+                output: `<span class="success-text">Kali Linux Expertise:</span><br>
                 Proficient with all major security tools in Kali Linux including:<br>
                 • Metasploit Framework<br>
                 • Nmap<br>
@@ -651,100 +947,74 @@
                 • Wireshark<br>
                 • John the Ripper<br>
                 • Aircrack-ng<br><br>
-                Type 'tools [tool-name]' for detailed info about a specific tool.`
+                Type 'tools [tool-name]' for detailed reference information.`
             },
             tools: {
-                output: `<span style="color: var(--matrix-green);">Available Tools Info:</span><br>
+                output: `<span class="success-text">Available Tool References:</span><br>
                 • metasploit - Penetration testing framework<br>
                 • nmap - Network mapper<br>
                 • burp - Web app testing suite<br>
                 • wireshark - Network protocol analyzer<br>
                 • john - Password cracker<br>
                 • aircrack - WiFi security tools<br><br>
-                Example: 'tools metasploit' for detailed info`
+                Example: 'tools metasploit' for detailed info.<br>
+                <span class="info-text">Note: These are educational references only. No live tools are executed.</span>`
             },
             metasploit: {
-                output: `<span style="color: var(--matrix-green);">Metasploit Framework:</span><br>
-                The Metasploit Framework is a penetration testing platform that enables you to:<br>
-                • Develop and execute exploit code against remote targets<br>
-                • Perform security vulnerability validation<br>
-                • Conduct security awareness training<br>
-                • Implement defensive countermeasures<br><br>
-                <span style="color: var(--neon-blue);">Common Commands:</span><br>
-                msfconsole - Launch the framework<br>
-                search [exploit] - Search for modules<br>
-                use [module] - Select a module<br>
-                show options - Display module options<br>
-                exploit - Run the selected module`
+                output: `<span class="success-text">Metasploit Framework (Reference):</span><br>
+                The Metasploit Framework is a penetration testing platform that enables:<br>
+                • Developing and executing exploit code against authorized targets<br>
+                • Security vulnerability validation<br>
+                • Security awareness training<br>
+                • Implementing defensive countermeasures<br><br>
+                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
             },
             nmap: {
-                output: `<span style="color: var(--matrix-green);">Nmap (Network Mapper):</span><br>
+                output: `<span class="success-text">Nmap (Reference):</span><br>
                 Nmap is a network discovery and security auditing tool that can:<br>
-                • Discover hosts and services on a computer network<br>
+                • Discover hosts and services on a network<br>
                 • Detect operating systems and service versions<br>
                 • Identify open ports and potential vulnerabilities<br><br>
-                <span style="color: var(--neon-blue);">Common Commands:</span><br>
-                nmap -sS [target] - Stealth SYN scan<br>
-                nmap -sV [target] - Version detection<br>
-                nmap -O [target] - OS detection<br>
-                nmap -A [target] - Aggressive scan<br>
-                nmap -p [ports] [target] - Scan specific ports`
+                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
             },
             burp: {
-                output: `<span style="color: var(--matrix-green);">Burp Suite:</span><br>
-                Burp Suite is an integrated platform for performing security testing of web applications:<br>
+                output: `<span class="success-text">Burp Suite (Reference):</span><br>
+                Burp Suite is an integrated platform for web application security testing:<br>
                 • Intercepting proxy for traffic inspection<br>
                 • Web vulnerability scanner<br>
                 • Advanced manual testing tools<br>
-                • Automation capabilities for repetitive tasks<br><br>
-                <span style="color: var(--neon-blue);">Key Features:</span><br>
-                • Target analyzer for attack surface mapping<br>
-                • Scanner for automated vulnerability detection<br>
-                • Intruder for customized attacks<br>
-                • Repeater for manual request manipulation`
+                • Automation capabilities<br><br>
+                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
             },
             wireshark: {
-                output: `<span style="color: var(--matrix-green);">Wireshark:</span><br>
+                output: `<span class="success-text">Wireshark (Reference):</span><br>
                 Wireshark is a network protocol analyzer that lets you:<br>
-                • Capture and interactively browse network traffic<br>
+                • Capture and browse network traffic<br>
                 • Inspect hundreds of protocols<br>
-                • Perform deep inspection of network packets<br>
-                • Analyze VoIP calls and other complex traffic<br><br>
-                <span style="color: var(--neon-blue);">Common Uses:</span><br>
-                • Network troubleshooting<br>
-                • Security incident analysis<br>
-                • Protocol development<br>
-                • Network forensics<br>
-                • Education about network protocols`
+                • Perform deep packet inspection<br>
+                • Analyze VoIP and complex traffic<br><br>
+                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
             },
             john: {
-                output: `<span style="color: var(--matrix-green);">John the Ripper:</span><br>
-                John the Ripper is a fast password cracker that supports:<br>
+                output: `<span class="success-text">John the Ripper (Reference):</span><br>
+                John the Ripper is a password recovery tool that supports:<br>
                 • Multiple hash types and encryption algorithms<br>
                 • Dictionary attacks and brute-force modes<br>
-                • Custom wordlist generation and mangling rules<br>
-                • Distributed cracking across multiple systems<br><br>
-                <span style="color: var(--neon-blue);">Common Commands:</span><br>
-                john [hashfile] - Default cracking mode<br>
-                john --wordlist=[wordlist] [hashfile] - Dictionary attack<br>
-                john --show [hashfile] - Show cracked passwords<br>
-                john --format=[format] [hashfile] - Specify hash format`
+                • Custom wordlist generation<br>
+                • Distributed cracking<br><br>
+                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
             },
             aircrack: {
-                output: `<span style="color: var(--matrix-green);">Aircrack-ng:</span><br>
-                Aircrack-ng is a complete suite of tools for WiFi network auditing:<br>
+                output: `<span class="success-text">Aircrack-ng (Reference):</span><br>
+                Aircrack-ng is a suite of tools for WiFi network auditing:<br>
                 • Monitoring: Packet capture and export<br>
-                • Attacking: Replay, deauthentication, fake access points<br>
+                • Attacking: Replay, deauthentication, fake APs<br>
                 • Testing: WiFi cards and driver capabilities<br>
                 • Cracking: WEP and WPA/WPA2-PSK<br><br>
-                <span style="color: var(--neon-blue);">Common Workflow:</span><br>
-                1. airmon-ng start [interface] - Start monitor mode<br>
-                2. airodump-ng [interface] - Capture packets<br>
-                3. aireplay-ng - Deauth clients (for WPA handshake)<br>
-                4. aircrack-ng - Crack captured handshake with wordlist`
+                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
             },
             contact: {
-                output: `<span style="color: var(--matrix-green);">Contact Information:</span><br>
+                output: `<span class="success-text">Contact Information:</span><br>
                 Email: your.email@example.com<br>
                 Phone: +266 57620256<br>
                 LinkedIn: linkedin.com/in/yourprofile<br>
@@ -757,113 +1027,235 @@
                 }
             },
             social: {
-                output: `<span style="color: var(--matrix-green);">Social Media:</span><br>
+                output: `<span class="success-text">Social Media:</span><br>
                 • Facebook: facebook.com/yourprofile<br>
                 • LinkedIn: linkedin.com/in/yourprofile<br>
                 • GitHub: github.com/yourusername<br>
                 • Twitter: twitter.com/yourhandle`
             },
             education: {
-                output: `<span style="color: var(--matrix-green);">Education & Certifications:</span><br>
+                output: `<span class="success-text">Education & Certifications:</span><br>
                 • Certified Ethical Hacker (CEH)<br>
                 • CompTIA Security+<br>
                 • Offensive Security Certified Professional (OSCP)<br>
                 • Bachelor's in Computer Science<br>
                 • Multiple Kali Linux specialist certifications`
+            },
+            security: {
+                output: `<span class="success-text">Security Policy:</span><br>
+                This terminal is a demonstration environment with strict security controls:<br>
+                • Only whitelisted informational commands are allowed<br>
+                • No actual tool execution or system access is possible<br>
+                • All input is sanitized and validated<br>
+                • Rate limiting prevents abuse<br>
+                • Malicious patterns trigger an access denied response<br><br>
+                <span class="info-text">This is an ethical hacking portfolio — no offensive capabilities are exposed.</span>`
+            },
+            status: {
+                output: `<span class="success-text">Terminal Security Status:</span><br>
+                • Mode: <span class="success-text">Read-Only / Informational</span><br>
+                • Command Execution: <span class="success-text">Disabled</span><br>
+                • Input Sanitization: <span class="success-text">Active</span><br>
+                • Rate Limiting: <span class="success-text">Active</span><br>
+                • Blocked Patterns: <span class="success-text">${BLOCKED_PATTERNS.length} rules</span><br>
+                • Whitelisted Commands: <span class="success-text">${SAFE_COMMANDS.length}</span>`
             }
         };
 
         commandInput.addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
-                processCommand(this.value.trim().toLowerCase());
+                const rawInput = this.value;
                 this.value = '';
+                processCommand(rawInput);
             }
         });
 
-        function processCommand(command) {
-            // Add the command to output
-            const commandLine = document.createElement('div');
-            commandLine.className = 'command-line';
-            commandLine.innerHTML = `<span class="prompt">$</span> ${command}`;
-            commandOutput.appendChild(commandLine);
-
-            // Process command
-            if (command.startsWith('tools ')) {
-                const tool = command.split(' ')[1];
-                if (commands[tool]) {
-                    const outputDiv = document.createElement('div');
-                    outputDiv.className = 'command-output';
-                    outputDiv.innerHTML = commands[tool].output;
-                    commandOutput.appendChild(outputDiv);
-                } else {
-                    const outputDiv = document.createElement('div');
-                    outputDiv.className = 'command-output';
-                    outputDiv.innerHTML = `<span style="color: #ff5f56;">Tool not found. Type 'tools' for available options.</span>`;
-                    commandOutput.appendChild(outputDiv);
-                }
-            } else if (commands[command]) {
-                if (commands[command].action) {
-                    commands[command].action();
-                } else {
-                    const outputDiv = document.createElement('div');
-                    outputDiv.className = 'command-output';
-                    outputDiv.innerHTML = commands[command].output;
-                    commandOutput.appendChild(outputDiv);
-                }
-            } else {
-                const outputDiv = document.createElement('div');
-                outputDiv.className = 'command-output';
-                outputDiv.innerHTML = `<span style="color: #ff5f56;">Command not found. Type 'help' for available commands.</span>`;
-                commandOutput.appendChild(outputDiv);
-            }
-
-            // Scroll to bottom
+        function appendOutput(html) {
+            const outputDiv = document.createElement('div');
+            outputDiv.className = 'command-output';
+            outputDiv.innerHTML = html;
+            commandOutput.appendChild(outputDiv);
             terminalBody.scrollTop = terminalBody.scrollHeight;
         }
 
-        // Terminal buttons functionality
-        document.getElementById('close-terminal').addEventListener('click', function() {
-            alert('Terminal closed (simulated). In a real app, this would close the terminal.');
+        function processCommand(rawInput) {
+            // Rate limiting
+            if (isRateLimited()) {
+                appendOutput(`<span class="error-text">Rate limit exceeded. Please wait a moment before trying again.</span>`);
+                return;
+            }
+
+            // Sanitize input
+            const sanitized = sanitizeInput(rawInput);
+
+            if (!sanitized) {
+                appendOutput(`<span class="error-text">Invalid or empty command.</span>`);
+                return;
+            }
+
+            // Check for blocked patterns
+            if (isBlocked(sanitized)) {
+                showAccessDenied('This command matches a restricted pattern and has been blocked for security reasons.');
+                appendOutput(`<span class="error-text">Command blocked: restricted pattern detected.</span>`);
+                return;
+            }
+
+            // Echo the sanitized command
+            const commandLine = document.createElement('div');
+            commandLine.className = 'command-line';
+            commandLine.innerHTML = `<span class="prompt">$</span> ${sanitized}`;
+            commandOutput.appendChild(commandLine);
+
+            // Normalize
+            const command = sanitized.toLowerCase().trim();
+
+            // Handle "tools <name>"
+            if (command.startsWith('tools ')) {
+                const parts = command.split(/\s+/);
+                if (parts.length !== 2) {
+                    appendOutput(`<span class="error-text">Usage: tools [tool-name]. Type 'tools' for available options.</span>`);
+                    return;
+                }
+                const tool = parts[1];
+                if (SAFE_TOOLS.includes(tool)) {
+                    appendOutput(commands[tool].output);
+                } else {
+                    appendOutput(`<span class="error-text">Tool not found or not available. Type 'tools' for options.</span>`);
+                }
+                return;
+            }
+
+            // Handle "tools" alone
+            if (command === 'tools') {
+                appendOutput(commands.tools.output);
+                return;
+            }
+
+            // Handle whitelisted commands
+            if (SAFE_COMMANDS.includes(command) && commands[command]) {
+                if (commands[command].action) {
+                    commands[command].action();
+                } else {
+                    appendOutput(commands[command].output);
+                }
+                return;
+            }
+
+            // Unknown command
+            appendOutput(`<span class="error-text">Command not recognized. Type 'help' for available commands.</span>`);
+        }
+
+        // === TERMINAL WINDOW CONTROLS ===
+        const closeBtn = document.getElementById('close-terminal');
+        const minimizeBtn = document.getElementById('minimize-terminal');
+        const maximizeBtn = document.getElementById('maximize-terminal');
+        const terminalTitle = document.getElementById('terminal-title');
+
+        let isMaximized = false;
+        let isClosed = false;
+
+        // Close: hide the terminal completely
+        closeBtn.addEventListener('click', function() {
+            cyberMain.classList.add('terminal-closed');
+            isClosed = true;
+            // Show a subtle restore hint after a moment
+            setTimeout(() => {
+                if (isClosed) {
+                    const hint = document.createElement('div');
+                    hint.id = 'terminal-restore-hint';
+                    hint.style.cssText = `
+                        text-align: center;
+                        margin: 2rem auto;
+                        max-width: 900px;
+                        padding: 1rem;
+                        border: 1px dashed var(--matrix-green);
+                        border-radius: 8px;
+                        color: var(--matrix-green);
+                        font-family: 'Courier New', monospace;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                    `;
+                    hint.innerHTML = '⚠️ Terminal closed. Click here to restore.';
+                    hint.addEventListener('click', function() {
+                        cyberMain.classList.remove('terminal-closed');
+                        isClosed = false;
+                        hint.remove();
+                        commandInput.focus();
+                    });
+                    hint.addEventListener('mouseenter', function() {
+                        this.style.background = 'rgba(0, 255, 136, 0.05)';
+                        this.style.boxShadow = '0 0 15px rgba(0, 255, 136, 0.3)';
+                    });
+                    hint.addEventListener('mouseleave', function() {
+                        this.style.background = 'transparent';
+                        this.style.boxShadow = 'none';
+                    });
+                    cyberMain.parentNode.insertBefore(hint, cyberMain.nextSibling);
+                }
+            }, 300);
         });
 
-        document.getElementById('minimize-terminal').addEventListener('click', function() {
-            alert('Terminal minimized (simulated).');
+        // Minimize: collapse to header only
+        minimizeBtn.addEventListener('click', function() {
+            cyberMain.classList.toggle('terminal-minimized');
+            if (cyberMain.classList.contains('terminal-minimized')) {
+                terminalTitle.textContent = 'root@kali-terminal:~ (minimized)';
+                setTimeout(() => {
+                    if (cyberMain.classList.contains('terminal-minimized')) {
+                        terminalTitle.textContent = 'root@kali-terminal:~ (click to restore)';
+                    }
+                }, 1500);
+            } else {
+                terminalTitle.textContent = 'root@kali-terminal:~';
+                commandInput.focus();
+            }
         });
 
-        document.getElementById('maximize-terminal').addEventListener('click', function() {
-            alert('Terminal maximized (simulated).');
+        // Maximize: expand to near full screen
+        maximizeBtn.addEventListener('click', function() {
+            isMaximized = !isMaximized;
+            cyberMain.classList.toggle('terminal-maximized', isMaximized);
+            if (isMaximized) {
+                terminalTitle.textContent = 'root@kali-terminal:~ (maximized)';
+                // Remove minimized state if present
+                cyberMain.classList.remove('terminal-minimized');
+            } else {
+                terminalTitle.textContent = 'root@kali-terminal:~';
+            }
+            commandInput.focus();
+        });
+
+        // Clicking the minimized header restores the terminal
+        document.querySelector('.terminal-header').addEventListener('click', function(e) {
+            if (e.target.classList.contains('terminal-btn')) return;
+            if (cyberMain.classList.contains('terminal-minimized')) {
+                cyberMain.classList.remove('terminal-minimized');
+                terminalTitle.textContent = 'root@kali-terminal:~';
+                commandInput.focus();
+            }
         });
 
         // === KALI TOOLS CLICK HANDLERS ===
         document.querySelectorAll('.tool-card').forEach(card => {
             card.addEventListener('click', function() {
                 const tool = this.getAttribute('data-tool');
-                let toolName = '';
+                if (!tool) return;
 
-                switch(tool) {
-                    case 'metasploit':
-                        toolName = 'metasploit';
-                        break;
-                    case 'nmap':
-                        toolName = 'nmap';
-                        break;
-                    case 'burp':
-                        toolName = 'burp';
-                        break;
-                    case 'wireshark':
-                        toolName = 'wireshark';
-                        break;
-                    case 'john':
-                        toolName = 'john';
-                        break;
-                    case 'aircrack':
-                        toolName = 'aircrack';
-                        break;
+                // Ensure terminal is visible
+                if (cyberMain.classList.contains('terminal-closed')) {
+                    cyberMain.classList.remove('terminal-closed');
+                    isClosed = false;
+                    const hint = document.getElementById('terminal-restore-hint');
+                    if (hint) hint.remove();
                 }
 
-                // Add command to terminal
-                commandInput.value = `tools ${toolName}`;
-                processCommand(`tools ${toolName}`);
+                // Restore from minimized
+                cyberMain.classList.remove('terminal-minimized');
+
+                // Process the safe tools command
+                processCommand(`tools ${tool}`);
+                commandInput.value = '';
+                commandInput.focus();
             });
         });
 
@@ -889,8 +1281,21 @@
 
         // Send message function
         function sendAIMessage() {
-            const question = aiInput.value.trim();
-            if (!question) return;
+            const rawQuestion = aiInput.value.trim();
+            if (!rawQuestion) return;
+
+            // Security: sanitize and validate AI input
+            const question = sanitizeInput(rawQuestion);
+            if (!question) {
+                aiInput.value = '';
+                return;
+            }
+
+            if (isBlocked(question)) {
+                showAccessDenied('This message contains restricted content and was not sent.');
+                aiInput.value = '';
+                return;
+            }
 
             aiInput.value = '';
 
@@ -906,31 +1311,22 @@
             thinking.textContent = 'Thinking...';
             aiMessages.appendChild(thinking);
 
-            // Scroll to bottom
             aiMessages.scrollTop = aiMessages.scrollHeight;
 
             // Simulate API call
             setTimeout(() => {
-                // Remove thinking indicator
                 aiMessages.removeChild(thinking);
-
-                // Generate response
                 const response = generateAIResponse(question);
-
-                // Add AI response
                 const aiMessage = document.createElement('div');
                 aiMessage.className = 'ai-message';
                 aiMessage.innerHTML = response;
                 aiMessages.appendChild(aiMessage);
-
-                // Scroll to bottom
                 aiMessages.scrollTop = aiMessages.scrollHeight;
             }, 1000);
         }
 
         // Generate AI response
         function generateAIResponse(question) {
-            // Simulate an API response
             const responses = {
                 "hello": "Hello! How can I assist you with cybersecurity today?",
                 "contact": "You can contact Letsapo via:<br><br>• Email: your.email@example.com<br>• Phone: +266 57620256<br>• LinkedIn: linkedin.com/in/yourprofile",
@@ -943,14 +1339,12 @@
                 "meetings": "Letsapo has attended several meetings and events, including:<br><br>• Cybersecurity Awareness Workshop<br>• RSL Hackathon 2025 Competition<br>• Limkokwing Cybersecurity Community<br>• Universal Acceptance Day Lesotho 2025<br>• International Women’s Day 2025"
             };
 
-            // Return a response based on the question
             for (const key in responses) {
                 if (question.toLowerCase().includes(key)) {
                     return responses[key];
                 }
             }
 
-            // Default response
             return "I'm a cybersecurity assistant. I can provide detailed answers to your questions about:<br><br>• Kali Linux tools<br>• Ethical hacking techniques<br>• Cybersecurity best practices<br>• Letsapo's professional experience<br><br>Try asking about specific tools like Metasploit or Nmap.";
         }
 
@@ -962,7 +1356,13 @@
         });
 
         aiSend.addEventListener('click', sendAIMessage);
+
+        // Focus terminal input on load (if not closed)
+        window.addEventListener('load', function() {
+            if (!cyberMain.classList.contains('terminal-closed')) {
+                commandInput.focus();
+            }
+        });
     </script>
 </body>
 </html>
-
