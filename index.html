@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🚀 Letsapo Bokang | Cybersecurity Professional & Ethical Hacker</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
             --neon-blue: #00f0ff;
@@ -14,6 +14,8 @@
             --kali-purple: #557C94;
             --dark-bg: #0a0a12;
             --terminal-bg: rgba(10, 10, 18, 0.85);
+            --gold: #ffd700;
+            --danger: #ff5f56;
         }
 
         /* === CYBERSPACE 3D BACKGROUND === */
@@ -46,6 +48,8 @@
             max-width: 900px;
             border-radius: 8px;
             border: 1px solid var(--neon-blue);
+            position: relative;
+            z-index: 2;
         }
 
         nav ul {
@@ -58,9 +62,7 @@
             gap: 1rem;
         }
 
-        nav li {
-            margin: 0;
-        }
+        nav li { margin: 0; }
 
         nav a {
             color: white;
@@ -80,9 +82,7 @@
             box-shadow: 0 0 10px var(--neon-blue);
         }
 
-        nav a i {
-            color: var(--matrix-green);
-        }
+        nav a i { color: var(--matrix-green); }
 
         /* === PROFILE SECTION === */
         .profile-container {
@@ -92,6 +92,8 @@
             gap: 2rem;
             margin-bottom: 2rem;
             flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
         }
 
         .profile-pic {
@@ -100,14 +102,120 @@
             border-radius: 50%;
             border: 3px solid var(--matrix-green);
             object-fit: cover;
-            box-shadow: 0 0 20px var(--matrix-green);
+            box-shadow: 0 0 20px var(--matrix-green), 0 0 60px rgba(0, 255, 136, 0.2);
             transition: all 0.3s ease;
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px var(--matrix-green), 0 0 60px rgba(0, 255, 136, 0.2); }
+            50% { box-shadow: 0 0 35px var(--neon-blue), 0 0 80px rgba(0, 240, 255, 0.3); }
         }
 
         .profile-pic:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 30px var(--neon-blue);
         }
+
+        .cyber-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--matrix-green), var(--neon-blue), var(--cyber-purple), var(--matrix-green));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 6s linear infinite;
+            margin: 0 0 0.5rem 0;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        /* === ROLE BADGES === */
+        .role-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            margin: 1.2rem auto;
+            max-width: 900px;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 50px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            cursor: default;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(10, 10, 18, 0.75);
+            backdrop-filter: blur(6px);
+            animation: badgeFloat 4s ease-in-out infinite;
+        }
+
+        .role-badge:nth-child(odd) { animation-delay: 0.4s; }
+        .role-badge:nth-child(3n) { animation-delay: 0.8s; }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .role-badge::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--badge-color, var(--matrix-green)), transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.8;
+        }
+
+        .role-badge:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 0 25px var(--badge-color, var(--matrix-green)), 0 0 60px rgba(0, 240, 255, 0.15);
+            border-color: var(--badge-color, var(--matrix-green));
+        }
+
+        .role-badge i {
+            font-size: 1.05rem;
+            color: var(--badge-color, var(--matrix-green));
+            filter: drop-shadow(0 0 6px var(--badge-color, var(--matrix-green)));
+        }
+
+        .role-badge .role-text {
+            background: linear-gradient(90deg, #fff, var(--badge-color, var(--matrix-green)));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Individual badge colors */
+        .rb-it { --badge-color: #00f0ff; }
+        .rb-cyber { --badge-color: #00ff88; }
+        .rb-ethical { --badge-color: #bd00ff; }
+        .rb-pentest { --badge-color: #ff5f56; }
+        .rb-mobile-app { --badge-color: #ffd700; }
+        .rb-mobile-sec { --badge-color: #ff8c00; }
+        .rb-fintech { --badge-color: #00c8ff; }
+        .rb-web3 { --badge-color: #e056fd; }
 
         /* === KALI LINUX SECTION === */
         .kali-section {
@@ -118,20 +226,15 @@
             margin: 2rem auto;
             max-width: 800px;
             position: relative;
+            z-index: 2;
         }
 
         .kali-section::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                135deg,
-                rgba(85, 124, 148, 0.1),
-                transparent
-            );
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(85, 124, 148, 0.1), transparent);
             pointer-events: none;
         }
 
@@ -141,10 +244,7 @@
             margin-bottom: 1rem;
         }
 
-        .kali-logo {
-            width: 50px;
-            margin-right: 1rem;
-        }
+        .kali-logo { width: 50px; margin-right: 1rem; }
 
         .kali-title {
             font-family: 'Orbitron', sans-serif;
@@ -186,7 +286,7 @@
             margin: 0;
         }
 
-        /* === MAIN TERMINAL (INTERACTIVE) === */
+        /* === MAIN TERMINAL === */
         .cyber-main {
             max-width: 900px;
             margin: 3rem auto;
@@ -197,21 +297,17 @@
             position: relative;
             overflow: hidden;
             transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 2;
         }
 
-        /* Terminal state classes */
-        .terminal-closed {
-            display: none !important;
-        }
+        .terminal-closed { display: none !important; }
 
         .terminal-minimized {
             max-height: 50px;
             overflow: hidden;
         }
 
-        .terminal-minimized .terminal-body {
-            display: none;
-        }
+        .terminal-minimized .terminal-body { display: none; }
 
         .terminal-maximized {
             max-width: 95vw;
@@ -240,7 +336,6 @@
             margin-right: 8px;
             cursor: pointer;
             transition: all 0.2s ease;
-            position: relative;
         }
 
         .terminal-btn:hover {
@@ -248,20 +343,20 @@
             filter: brightness(1.3);
         }
 
-        .btn-red { background: #ff5f56; }
+        .btn-red { background: var(--danger); }
         .btn-yellow { background: #ffbd2e; }
         .btn-green { background: #27c93f; }
 
         .terminal-title {
             margin-left: 1rem;
             color: var(--matrix-green);
-            font-family: 'Courier New', monospace;
+            font-family: 'Share Tech Mono', monospace;
             font-size: 0.9rem;
         }
 
         .terminal-body {
             padding: 2rem;
-            font-family: 'Courier New', monospace;
+            font-family: 'Share Tech Mono', monospace;
             min-height: 300px;
             max-height: 500px;
             overflow-y: auto;
@@ -269,18 +364,9 @@
             scrollbar-color: var(--matrix-green) rgba(0, 0, 0, 0.3);
         }
 
-        .terminal-body::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .terminal-body::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.3);
-        }
-
-        .terminal-body::-webkit-scrollbar-thumb {
-            background: var(--matrix-green);
-            border-radius: 4px;
-        }
+        .terminal-body::-webkit-scrollbar { width: 8px; }
+        .terminal-body::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); }
+        .terminal-body::-webkit-scrollbar-thumb { background: var(--matrix-green); border-radius: 4px; }
 
         .command-line {
             margin-bottom: 1.5rem;
@@ -298,7 +384,7 @@
             background: transparent;
             border: none;
             color: white;
-            font-family: 'Courier New', monospace;
+            font-family: 'Share Tech Mono', monospace;
             font-size: 1rem;
             width: 80%;
             outline: none;
@@ -307,25 +393,13 @@
 
         .command-output {
             margin-top: 0.5rem;
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.55;
         }
 
-        .output-line {
-            margin-bottom: 0.3rem;
-        }
-
-        .error-text {
-            color: #ff5f56;
-        }
-
-        .success-text {
-            color: var(--matrix-green);
-        }
-
-        .info-text {
-            color: var(--neon-blue);
-        }
+        .success-text { color: var(--matrix-green); }
+        .info-text { color: var(--neon-blue); }
+        .error-text { color: var(--danger); }
 
         /* === AI ASSISTANT === */
         .ai-assistant {
@@ -340,14 +414,19 @@
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            box-shadow: 0 0 20px var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue), 0 0 60px rgba(0, 240, 255, 0.2);
             transition: all 0.3s ease;
             z-index: 100;
+            animation: aiPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes aiPulse {
+            0%, 100% { box-shadow: 0 0 20px var(--neon-blue), 0 0 60px rgba(0, 240, 255, 0.2); }
+            50% { box-shadow: 0 0 35px var(--neon-blue), 0 0 90px rgba(0, 240, 255, 0.35); }
         }
 
         .ai-assistant:hover {
             transform: scale(1.1);
-            box-shadow: 0 0 30px var(--neon-blue);
         }
 
         .ai-assistant i {
@@ -360,16 +439,17 @@
             position: fixed;
             bottom: 100px;
             right: 2rem;
-            width: 350px;
-            height: 400px;
+            width: 380px;
+            height: 480px;
             background: var(--terminal-bg);
             border: 1px solid var(--matrix-green);
             border-radius: 8px;
             padding: 1rem;
-            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3), 0 0 80px rgba(0, 240, 255, 0.1);
             display: none;
             z-index: 101;
             flex-direction: column;
+            backdrop-filter: blur(12px);
         }
 
         .ai-header {
@@ -385,25 +465,65 @@
             color: var(--matrix-green);
             margin: 0;
             font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+        }
+
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            color: var(--matrix-green);
+        }
+
+        .ai-status .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--matrix-green);
+            animation: dotBlink 1.5s infinite;
+        }
+
+        @keyframes dotBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
         }
 
         .ai-messages {
             flex-grow: 1;
             overflow-y: auto;
             margin-bottom: 1rem;
+            padding-right: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--matrix-green) transparent;
         }
+
+        .ai-messages::-webkit-scrollbar { width: 6px; }
+        .ai-messages::-webkit-scrollbar-thumb { background: var(--matrix-green); border-radius: 3px; }
 
         .ai-message {
             color: var(--matrix-green);
             margin-bottom: 1rem;
-            padding: 0.5rem;
-            border-radius: 4px;
-            background: rgba(0, 0, 0, 0.3);
+            padding: 0.7rem;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.35);
+            border-left: 2px solid var(--matrix-green);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            animation: msgSlide 0.35s ease;
+        }
+
+        @keyframes msgSlide {
+            from { opacity: 0; transform: translateX(-8px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
         .user-message {
             color: var(--neon-blue);
             text-align: right;
+            border-left: none;
+            border-right: 2px solid var(--neon-blue);
+            background: rgba(0, 240, 255, 0.08);
         }
 
         .ai-input-container {
@@ -416,10 +536,14 @@
             background: rgba(0, 0, 0, 0.3);
             border: 1px solid var(--neon-blue);
             color: white;
-            padding: 0.5rem;
+            padding: 0.6rem;
             border-radius: 4px;
-            font-family: 'Courier New', monospace;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            outline: none;
         }
+
+        .ai-input:focus { box-shadow: 0 0 10px rgba(0, 240, 255, 0.4); }
 
         .ai-send {
             background: var(--matrix-green);
@@ -429,38 +553,12 @@
             padding: 0 1rem;
             cursor: pointer;
             font-weight: bold;
+            transition: all 0.2s ease;
         }
 
-        /* === RESPONSIVE DESIGN === */
-        @media (max-width: 768px) {
-            .profile-container {
-                flex-direction: column;
-                text-align: center;
-            }
+        .ai-send:hover { filter: brightness(1.2); }
 
-            .kali-tools {
-                grid-template-columns: 1fr;
-            }
-
-            .ai-panel {
-                width: 280px;
-                right: 1rem;
-            }
-
-            nav ul {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .terminal-maximized {
-                max-width: 100vw;
-                max-height: 100vh;
-                margin: 0;
-                border-radius: 0;
-            }
-        }
-
-        /* === SECURITY INDICATOR === */
+        /* === SECURITY BADGE === */
         .security-badge {
             display: inline-flex;
             align-items: center;
@@ -474,17 +572,11 @@
             margin-top: 0.5rem;
         }
 
-        .security-badge i {
-            font-size: 0.9rem;
-        }
-
         /* === ACCESS DENIED OVERLAY === */
         .access-denied-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.92);
             display: none;
             justify-content: center;
@@ -496,18 +588,21 @@
             text-align: center;
         }
 
-        .access-denied-overlay.active {
-            display: flex;
-        }
+        .access-denied-overlay.active { display: flex; }
 
         .access-denied-overlay .icon {
             font-size: 5rem;
-            color: #ff5f56;
+            color: var(--danger);
             animation: pulse 2s infinite;
         }
 
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
         .access-denied-overlay h2 {
-            color: #ff5f56;
+            color: var(--danger);
             font-family: 'Orbitron', sans-serif;
             margin: 0;
         }
@@ -535,14 +630,18 @@
             box-shadow: 0 0 15px var(--matrix-green);
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .profile-container { flex-direction: column; text-align: center; }
+            .kali-tools { grid-template-columns: 1fr; }
+            .ai-panel { width: 92vw; right: 4vw; }
+            nav ul { flex-direction: column; align-items: center; }
+            .terminal-maximized { max-width: 100vw; max-height: 100vh; margin: 0; border-radius: 0; }
+            .role-badge { font-size: 0.85rem; padding: 0.45rem 0.9rem; }
         }
     </style>
 </head>
 <body>
-    <!-- === 3D CYBERSPACE BACKGROUND === -->
     <canvas id="cyberCanvas"></canvas>
 
     <header>
@@ -550,8 +649,9 @@
             <img src="IMG-20221123-WA0044.jpg" alt="Letsapo Bokang" class="profile-pic">
             <div>
                 <h1 class="cyber-title">LETSAPO BOKANG</h1>
-                <p style="color: var(--matrix-green); font-size: 1.2rem; letter-spacing: 2px;">
-                   | Software & Websites Developer | Graphic Designer | CYBERSECURITY Professional<br> | ETHICAL HACKER | IT Technician
+                <p style="color: var(--matrix-green); font-size: 1.05rem; letter-spacing: 1.5px;">
+                    | Software &amp; Websites Developer | Graphic Designer | CYBERSECURITY Professional<br>
+                    | ETHICAL HACKER | IT Technician
                 </p>
                 <div class="security-badge">
                     <i class="fas fa-shield-alt"></i>
@@ -559,17 +659,30 @@
                 </div>
             </div>
         </div>
-        <nav>
-            <ul>
-                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
-                <li><a href="about.html"><i class="fas fa-user-secret"></i> About</a></li>
-                <li><a href="projects.html"><i class="fas fa-code"></i> Projects</a></li>
-                <li><a href="contact.html"><i class="fas fa-terminal"></i> Contact</a></li>
-                <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
-                 <li><a href="meetings-attended.html"><i class="fas fa-calendar-check"></i> Meetings & Achivements</a></li>
-            </ul>
-        </nav>
     </header>
+
+    <!-- === ROLE BADGES === -->
+    <div class="role-badges">
+        <span class="role-badge rb-it"><i class="fas fa-network-wired"></i><span class="role-text">IT Specialist</span></span>
+        <span class="role-badge rb-cyber"><i class="fas fa-user-shield"></i><span class="role-text">Cybersecurity Professional</span></span>
+        <span class="role-badge rb-ethical"><i class="fas fa-user-secret"></i><span class="role-text">Ethical Hacker</span></span>
+        <span class="role-badge rb-pentest"><i class="fas fa-bug"></i><span class="role-text">Penetration Tester</span></span>
+        <span class="role-badge rb-mobile-app"><i class="fas fa-mobile-alt"></i><span class="role-text">Mobile App Developer</span></span>
+        <span class="role-badge rb-mobile-sec"><i class="fas fa-lock"></i><span class="role-text">Mobile Security</span></span>
+        <span class="role-badge rb-fintech"><i class="fas fa-coins"></i><span class="role-text">FinTech Specialist</span></span>
+        <span class="role-badge rb-web3"><i class="fas fa-cubes"></i><span class="role-text">Web3 Tech Specialist</span></span>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-user-secret"></i> About</a></li>
+            <li><a href="projects.html"><i class="fas fa-code"></i> Projects</a></li>
+            <li><a href="contact.html"><i class="fas fa-terminal"></i> Contact</a></li>
+            <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
+            <li><a href="meetings-attended.html"><i class="fas fa-calendar-check"></i> Meetings &amp; Achievements</a></li>
+        </ul>
+    </nav>
 
     <!-- === KALI LINUX SECTION === -->
     <section class="kali-section">
@@ -622,7 +735,7 @@
             </div>
             <div class="command-line">
                 <span class="prompt">$</span>
-                <span>Type <span style="color: var(--neon-blue);">help</span> for available commands. Note: only educational info is shown, no live tool execution.</span>
+                <span>Type <span style="color: var(--neon-blue);">help</span> for available commands. Only educational info is shown.</span>
             </div>
             <div class="command-line">
                 <span class="prompt">$</span>
@@ -636,7 +749,7 @@
     <div class="access-denied-overlay" id="access-denied-overlay">
         <i class="fas fa-shield-alt icon"></i>
         <h2>ACCESS DENIED</h2>
-        <p id="access-denied-message">This tool is restricted for security reasons. Only educational information is available through the terminal.</p>
+        <p id="access-denied-message">This tool is restricted for security reasons.</p>
         <button id="access-denied-close">Acknowledge</button>
     </div>
 
@@ -646,15 +759,18 @@
     </div>
     <div class="ai-panel" id="ai-panel">
         <div class="ai-header">
-            <h3 class="ai-title">Cybersecurity Assistant</h3>
+            <h3 class="ai-title">CYBER ASSISTANT</h3>
+            <div class="ai-status"><span class="dot"></span><span>Learning</span></div>
         </div>
         <div class="ai-messages" id="ai-messages">
             <div class="ai-message">
-                Hello! I'm your cybersecurity assistant. Ask me about:<br>
-                • Kali Linux tools<br>
-                • Cybersecurity concepts<br>
-                • Letsapo's experience<br>
-                • Ethical hacking techniques
+                Hello! I'm your self-learning cybersecurity assistant. I've been trained on all pages of this site.<br><br>
+                Ask me about:<br>
+                • Letsapo's <strong>roles &amp; skills</strong><br>
+                • <strong>Kali Linux</strong> tools<br>
+                • <strong>Projects</strong> &amp; achievements<br>
+                • <strong>Education</strong> &amp; certifications<br>
+                • <strong>Contact</strong> information
             </div>
         </div>
         <div class="ai-input-container">
@@ -664,22 +780,21 @@
     </div>
 
     <footer>
-        <p class="cyber-footer">
-            &copy; 2025 Letsapo Bokang <span class="shield-icon">🛡️</span>
+        <p style="text-align:center; color: rgba(255,255,255,0.4); font-size: 0.85rem; padding: 1rem;">
+            &copy; 2025 Letsapo Bokang <span>🛡️</span>
         </p>
     </footer>
 
     <script>
-        // === SECURITY LAYER ===
-        // Prevent right-click inspection (deterrent only, not foolproof)
+        // ============================================================
+        // SECURITY LAYER
+        // ============================================================
         document.addEventListener('contextmenu', function(e) {
-            // Allow right-click on input fields for normal use
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
             e.preventDefault();
             return false;
         });
 
-        // Prevent F12 and common devtools shortcuts (deterrent)
         document.addEventListener('keydown', function(e) {
             if (e.key === 'F12' ||
                 (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) ||
@@ -689,97 +804,46 @@
             }
         });
 
-        // === SECURE COMMAND EXECUTION (WHITELIST ONLY) ===
-        // Only safe, informational commands are allowed. No tool execution.
-        const SAFE_COMMANDS = ['help', 'about', 'skills', 'kali', 'tools', 'contact', 'clear', 'social', 'education', 'security', 'status'];
+        // ============================================================
+        // WHITELIST / BLOCKLIST
+        // ============================================================
+        const SAFE_COMMANDS = ['help', 'about', 'skills', 'kali', 'tools', 'contact', 'clear', 'social', 'education', 'security', 'status', 'roles'];
         const SAFE_TOOLS = ['metasploit', 'nmap', 'burp', 'wireshark', 'john', 'aircrack'];
 
-        // Blocked patterns that indicate attempted exploitation or harmful commands
         const BLOCKED_PATTERNS = [
-            /rm\s+-rf/i,
-            /sudo\s+/i,
-            /chmod\s+/i,
-            /chown\s+/i,
-            /wget\s+/i,
-            /curl\s+/i,
-            /nc\s+/i,
-            /netcat/i,
-            /reverse\s*shell/i,
-            /bind\s*shell/i,
-            /payload/i,
-            /exploit\s+/i,
-            /msfconsole/i,
-            /msfvenom/i,
-            /sqlmap/i,
-            /hydra\s+/i,
-            /hashcat/i,
-            /dd\s+if=/i,
-            /mkfs/i,
-            /shutdown/i,
-            /reboot/i,
-            /passwd/i,
-            /ssh\s+/i,
-            /scp\s+/i,
-            /ftp\s+/i,
-            /telnet/i,
-            /python\s+-c/i,
-            /perl\s+-e/i,
-            /bash\s+-i/i,
-            /sh\s+-i/i,
-            /eval\(/i,
-            /exec\(/i,
-            /system\(/i,
-            /popen/i,
-            /subprocess/i,
-            /os\.system/i,
-            /import\s+os/i,
-            /__import__/i,
-            /globals\(\)/i,
-            /locals\(\)/i,
-            /getattr/i,
-            /setattr/i,
-            /delattr/i,
-            /compile\(/i,
-            /breakpoint/i,
-            /\/bin\/sh/i,
-            /\/bin\/bash/i,
-            /\/etc\/passwd/i,
-            /\/etc\/shadow/i,
-            /\/root\//i,
-            /\.\.\//i,
-            /javascript:/i,
-            /data:text\/html/i,
-            /<script/i,
-            /onerror\s*=/i,
-            /onload\s*=/i,
-            /alert\(/i,
-            /prompt\(/i,
-            /confirm\(/i
+            /rm\s+-rf/i, /sudo\s+/i, /chmod\s+/i, /chown\s+/i, /wget\s+/i, /curl\s+/i,
+            /nc\s+/i, /netcat/i, /reverse\s*shell/i, /bind\s*shell/i, /payload/i,
+            /exploit\s+/i, /msfconsole/i, /msfvenom/i, /sqlmap/i, /hydra\s+/i,
+            /hashcat/i, /dd\s+if=/i, /mkfs/i, /shutdown/i, /reboot/i, /passwd/i,
+            /ssh\s+/i, /scp\s+/i, /ftp\s+/i, /telnet/i, /python\s+-c/i, /perl\s+-e/i,
+            /bash\s+-i/i, /sh\s+-i/i, /eval\(/i, /exec\(/i, /system\(/i, /popen/i,
+            /subprocess/i, /os\.system/i, /import\s+os/i, /__import__/i, /globals\(\)/i,
+            /locals\(\)/i, /getattr/i, /setattr/i, /delattr/i, /compile\(/i, /breakpoint/i,
+            /\/bin\/sh/i, /\/bin\/bash/i, /\/etc\/passwd/i, /\/etc\/shadow/i, /\/root\//i,
+            /\.\.\//i, /javascript:/i, /data:text\/html/i, /<script/i, /onerror\s*=/i,
+            /onload\s*=/i, /alert\(/i, /prompt\(/i, /confirm\(/i
         ];
 
         // Rate limiting
         let commandTimestamps = [];
-        const RATE_LIMIT_WINDOW = 3000; // 3 seconds
+        const RATE_LIMIT_WINDOW = 3000;
         const MAX_COMMANDS_PER_WINDOW = 5;
 
         function isRateLimited() {
             const now = Date.now();
             commandTimestamps = commandTimestamps.filter(t => now - t < RATE_LIMIT_WINDOW);
-            if (commandTimestamps.length >= MAX_COMMANDS_PER_WINDOW) {
-                return true;
-            }
+            if (commandTimestamps.length >= MAX_COMMANDS_PER_WINDOW) return true;
             commandTimestamps.push(now);
             return false;
         }
 
         function sanitizeInput(input) {
-            // Remove any HTML tags, script content, and dangerous characters
             return input
                 .replace(/<[^>]*>/g, '')
                 .replace(/[<>"'`]/g, '')
                 .replace(/\\/g, '')
                 .trim()
-                .slice(0, 200); // Max length
+                .slice(0, 200);
         }
 
         function isBlocked(input) {
@@ -799,37 +863,33 @@
             document.getElementById('command-input').focus();
         });
 
-        // === BACKGROUND ANIMATION ===
+        // ============================================================
+        // BACKGROUND ANIMATION
+        // ============================================================
         const canvas = document.getElementById('cyberCanvas');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
 
-        // Floating hexagons
         class Hexagon {
             constructor(x, y, size) {
-                this.x = x;
-                this.y = y;
-                this.size = size;
+                this.x = x; this.y = y; this.size = size;
                 this.color = `rgba(0, 240, 255, ${Math.random() * 0.1 + 0.05})`;
                 this.speed = Math.random() * 0.5 + 0.1;
             }
-
             draw() {
                 ctx.beginPath();
                 for (let i = 0; i < 6; i++) {
                     const angle = (i * 2 * Math.PI / 6) + Math.PI / 6;
                     const x = this.x + this.size * Math.cos(angle);
                     const y = this.y + this.size * Math.sin(angle);
-                    if (i === 0) ctx.moveTo(x, y);
-                    else ctx.lineTo(x, y);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
                 }
                 ctx.closePath();
                 ctx.strokeStyle = this.color;
                 ctx.lineWidth = 1;
                 ctx.stroke();
             }
-
             update() {
                 this.y += this.speed;
                 if (this.y > canvas.height + this.size * 2) {
@@ -840,7 +900,6 @@
             }
         }
 
-        // Binary rain
         class Binary {
             constructor() {
                 this.x = Math.random() * canvas.width;
@@ -849,13 +908,11 @@
                 this.value = Math.random() > 0.5 ? '1' : '0';
                 this.opacity = Math.random() * 0.5 + 0.1;
             }
-
             draw() {
                 ctx.fillStyle = `rgba(0, 255, 136, ${this.opacity})`;
-                ctx.font = '14px Courier New';
+                ctx.font = '14px Share Tech Mono';
                 ctx.fillText(this.value, this.x, this.y);
             }
-
             update() {
                 this.y += this.speed;
                 if (this.y > canvas.height) {
@@ -866,51 +923,40 @@
             }
         }
 
-        // Initialize objects
         const hexagons = [];
         const binaries = [];
-
         for (let i = 0; i < 20; i++) {
-            const size = Math.random() * 30 + 10;
-            const x = Math.random() * canvas.width;
-            const y = Math.random() * canvas.height;
-            hexagons.push(new Hexagon(x, y, size));
+            hexagons.push(new Hexagon(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 30 + 10));
         }
+        for (let i = 0; i < 100; i++) binaries.push(new Binary());
 
-        for (let i = 0; i < 100; i++) {
-            binaries.push(new Binary());
-        }
-
-        // Animation loop
         function animate() {
             ctx.fillStyle = 'rgba(10, 10, 18, 0.05)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            hexagons.forEach(hex => hex.update());
-            binaries.forEach(bin => bin.update());
-
+            hexagons.forEach(h => h.update());
+            binaries.forEach(b => b.update());
             requestAnimationFrame(animate);
         }
-
         animate();
 
-        // Resize handler
         window.addEventListener('resize', () => {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         });
 
-        // === INTERACTIVE TERMINAL ===
+        // ============================================================
+        // TERMINAL
+        // ============================================================
         const commandInput = document.getElementById('command-input');
         const commandOutput = document.getElementById('command-output');
         const terminalBody = document.getElementById('terminal-body');
         const cyberMain = document.getElementById('cyber-main');
 
-        // Terminal command definitions (informational only)
         const commands = {
             help: {
                 output: `<span class="success-text">Available commands:</span><br>
                 • about - Professional background<br>
+                • roles - All professional roles &amp; specializations<br>
                 • skills - Technical skills<br>
                 • kali - Kali Linux tools reference<br>
                 • tools - Detailed info about specific tools<br>
@@ -923,10 +969,21 @@
             },
             about: {
                 output: `<span class="success-text">About Letsapo Bokang:</span><br>
-                Cybersecurity Specialist | Ethical Hacker | IT Technician<br><br>
-                Passionate about securing digital systems and educating others about cyber threats.<br>
-                Certified Ethical Hacker with experience in penetration testing<br>
-                and vulnerability assessment.`
+                A multi-disciplinary technology professional specializing in cybersecurity,<br>
+                software development, and emerging technologies. Certified Ethical Hacker<br>
+                with experience in penetration testing, vulnerability assessment, and<br>
+                secure system design.`
+            },
+            roles: {
+                output: `<span class="success-text">Professional Roles &amp; Specializations:</span><br><br>
+                🖥️ <span class="info-text">IT Specialist</span> — Infrastructure, systems, and end-user support<br>
+                🛡️ <span class="info-text">Cybersecurity Professional</span> — Defensive security, compliance, risk management<br>
+                🕵️ <span class="info-text">Ethical Hacker</span> — Authorized penetration testing and security auditing<br>
+                🐛 <span class="info-text">Penetration Tester</span> — Vulnerability discovery and exploit validation<br>
+                📱 <span class="info-text">Mobile App Developer</span> — Cross-platform application development<br>
+                🔒 <span class="info-text">Mobile Security</span> — Mobile threat modeling and secure app hardening<br>
+                💰 <span class="info-text">FinTech Specialist</span> — Secure financial technology and payment systems<br>
+                ⛓️ <span class="info-text">Web3 Tech Specialist</span> — Blockchain, smart contracts, decentralized systems`
             },
             skills: {
                 output: `<span class="success-text">Technical Skills:</span><br>
@@ -936,11 +993,14 @@
                 • Vulnerability Assessment<br>
                 • Kali Linux Tools Expertise<br>
                 • Programming: Python, C++, JavaScript<br>
-                • Security Compliance & Best Practices`
+                • Security Compliance &amp; Best Practices<br>
+                • Mobile App Development<br>
+                • Blockchain &amp; Web3 Fundamentals<br>
+                • FinTech Security`
             },
             kali: {
                 output: `<span class="success-text">Kali Linux Expertise:</span><br>
-                Proficient with all major security tools in Kali Linux including:<br>
+                Proficient with major security tools in Kali Linux including:<br>
                 • Metasploit Framework<br>
                 • Nmap<br>
                 • Burp Suite<br>
@@ -958,60 +1018,60 @@
                 • john - Password cracker<br>
                 • aircrack - WiFi security tools<br><br>
                 Example: 'tools metasploit' for detailed info.<br>
-                <span class="info-text">Note: These are educational references only. No live tools are executed.</span>`
+                <span class="info-text">Note: These are educational references only.</span>`
             },
             metasploit: {
                 output: `<span class="success-text">Metasploit Framework (Reference):</span><br>
-                The Metasploit Framework is a penetration testing platform that enables:<br>
+                The Metasploit Framework is a penetration testing platform for:<br>
                 • Developing and executing exploit code against authorized targets<br>
                 • Security vulnerability validation<br>
                 • Security awareness training<br>
                 • Implementing defensive countermeasures<br><br>
-                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
+                <span class="info-text">Educational reference. Tool execution is restricted.</span>`
             },
             nmap: {
                 output: `<span class="success-text">Nmap (Reference):</span><br>
-                Nmap is a network discovery and security auditing tool that can:<br>
-                • Discover hosts and services on a network<br>
-                • Detect operating systems and service versions<br>
-                • Identify open ports and potential vulnerabilities<br><br>
-                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
+                Nmap is a network discovery and security auditing tool for:<br>
+                • Discovering hosts and services on a network<br>
+                • Detecting operating systems and service versions<br>
+                • Identifying open ports and potential vulnerabilities<br><br>
+                <span class="info-text">Educational reference. Tool execution is restricted.</span>`
             },
             burp: {
                 output: `<span class="success-text">Burp Suite (Reference):</span><br>
-                Burp Suite is an integrated platform for web application security testing:<br>
+                Burp Suite is a web application security testing platform:<br>
                 • Intercepting proxy for traffic inspection<br>
                 • Web vulnerability scanner<br>
                 • Advanced manual testing tools<br>
                 • Automation capabilities<br><br>
-                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
+                <span class="info-text">Educational reference. Tool execution is restricted.</span>`
             },
             wireshark: {
                 output: `<span class="success-text">Wireshark (Reference):</span><br>
-                Wireshark is a network protocol analyzer that lets you:<br>
-                • Capture and browse network traffic<br>
-                • Inspect hundreds of protocols<br>
-                • Perform deep packet inspection<br>
-                • Analyze VoIP and complex traffic<br><br>
-                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
+                Wireshark is a network protocol analyzer for:<br>
+                • Capturing and browsing network traffic<br>
+                • Inspecting hundreds of protocols<br>
+                • Deep packet inspection<br>
+                • Analyzing VoIP and complex traffic<br><br>
+                <span class="info-text">Educational reference. Tool execution is restricted.</span>`
             },
             john: {
                 output: `<span class="success-text">John the Ripper (Reference):</span><br>
-                John the Ripper is a password recovery tool that supports:<br>
+                John the Ripper is a password recovery tool supporting:<br>
                 • Multiple hash types and encryption algorithms<br>
                 • Dictionary attacks and brute-force modes<br>
                 • Custom wordlist generation<br>
                 • Distributed cracking<br><br>
-                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
+                <span class="info-text">Educational reference. Tool execution is restricted.</span>`
             },
             aircrack: {
                 output: `<span class="success-text">Aircrack-ng (Reference):</span><br>
-                Aircrack-ng is a suite of tools for WiFi network auditing:<br>
+                Aircrack-ng is a suite for WiFi network auditing:<br>
                 • Monitoring: Packet capture and export<br>
                 • Attacking: Replay, deauthentication, fake APs<br>
                 • Testing: WiFi cards and driver capabilities<br>
                 • Cracking: WEP and WPA/WPA2-PSK<br><br>
-                <span class="info-text">This is an educational reference. Tool execution is restricted.</span>`
+                <span class="info-text">Educational reference. Tool execution is restricted.</span>`
             },
             contact: {
                 output: `<span class="success-text">Contact Information:</span><br>
@@ -1022,9 +1082,7 @@
             },
             clear: {
                 output: '',
-                action: function() {
-                    commandOutput.innerHTML = '';
-                }
+                action: function() { commandOutput.innerHTML = ''; }
             },
             social: {
                 output: `<span class="success-text">Social Media:</span><br>
@@ -1034,7 +1092,7 @@
                 • Twitter: twitter.com/yourhandle`
             },
             education: {
-                output: `<span class="success-text">Education & Certifications:</span><br>
+                output: `<span class="success-text">Education &amp; Certifications:</span><br>
                 • Certified Ethical Hacker (CEH)<br>
                 • CompTIA Security+<br>
                 • Offensive Security Certified Professional (OSCP)<br>
@@ -1043,7 +1101,7 @@
             },
             security: {
                 output: `<span class="success-text">Security Policy:</span><br>
-                This terminal is a demonstration environment with strict security controls:<br>
+                This terminal is a demonstration environment with strict controls:<br>
                 • Only whitelisted informational commands are allowed<br>
                 • No actual tool execution or system access is possible<br>
                 • All input is sanitized and validated<br>
@@ -1079,59 +1137,50 @@
         }
 
         function processCommand(rawInput) {
-            // Rate limiting
             if (isRateLimited()) {
-                appendOutput(`<span class="error-text">Rate limit exceeded. Please wait a moment before trying again.</span>`);
+                appendOutput(`<span class="error-text">Rate limit exceeded. Please wait a moment.</span>`);
                 return;
             }
 
-            // Sanitize input
             const sanitized = sanitizeInput(rawInput);
-
             if (!sanitized) {
                 appendOutput(`<span class="error-text">Invalid or empty command.</span>`);
                 return;
             }
 
-            // Check for blocked patterns
             if (isBlocked(sanitized)) {
                 showAccessDenied('This command matches a restricted pattern and has been blocked for security reasons.');
                 appendOutput(`<span class="error-text">Command blocked: restricted pattern detected.</span>`);
                 return;
             }
 
-            // Echo the sanitized command
             const commandLine = document.createElement('div');
             commandLine.className = 'command-line';
             commandLine.innerHTML = `<span class="prompt">$</span> ${sanitized}`;
             commandOutput.appendChild(commandLine);
 
-            // Normalize
             const command = sanitized.toLowerCase().trim();
 
-            // Handle "tools <name>"
             if (command.startsWith('tools ')) {
                 const parts = command.split(/\s+/);
                 if (parts.length !== 2) {
-                    appendOutput(`<span class="error-text">Usage: tools [tool-name]. Type 'tools' for available options.</span>`);
+                    appendOutput(`<span class="error-text">Usage: tools [tool-name].</span>`);
                     return;
                 }
                 const tool = parts[1];
                 if (SAFE_TOOLS.includes(tool)) {
                     appendOutput(commands[tool].output);
                 } else {
-                    appendOutput(`<span class="error-text">Tool not found or not available. Type 'tools' for options.</span>`);
+                    appendOutput(`<span class="error-text">Tool not found or not available.</span>`);
                 }
                 return;
             }
 
-            // Handle "tools" alone
             if (command === 'tools') {
                 appendOutput(commands.tools.output);
                 return;
             }
 
-            // Handle whitelisted commands
             if (SAFE_COMMANDS.includes(command) && commands[command]) {
                 if (commands[command].action) {
                     commands[command].action();
@@ -1141,11 +1190,12 @@
                 return;
             }
 
-            // Unknown command
             appendOutput(`<span class="error-text">Command not recognized. Type 'help' for available commands.</span>`);
         }
 
-        // === TERMINAL WINDOW CONTROLS ===
+        // ============================================================
+        // TERMINAL WINDOW CONTROLS
+        // ============================================================
         const closeBtn = document.getElementById('close-terminal');
         const minimizeBtn = document.getElementById('minimize-terminal');
         const maximizeBtn = document.getElementById('maximize-terminal');
@@ -1154,26 +1204,18 @@
         let isMaximized = false;
         let isClosed = false;
 
-        // Close: hide the terminal completely
         closeBtn.addEventListener('click', function() {
             cyberMain.classList.add('terminal-closed');
             isClosed = true;
-            // Show a subtle restore hint after a moment
             setTimeout(() => {
                 if (isClosed) {
                     const hint = document.createElement('div');
                     hint.id = 'terminal-restore-hint';
                     hint.style.cssText = `
-                        text-align: center;
-                        margin: 2rem auto;
-                        max-width: 900px;
-                        padding: 1rem;
-                        border: 1px dashed var(--matrix-green);
-                        border-radius: 8px;
-                        color: var(--matrix-green);
-                        font-family: 'Courier New', monospace;
-                        cursor: pointer;
-                        transition: all 0.3s ease;
+                        text-align: center; margin: 2rem auto; max-width: 900px; padding: 1rem;
+                        border: 1px dashed var(--matrix-green); border-radius: 8px;
+                        color: var(--matrix-green); font-family: 'Share Tech Mono', monospace;
+                        cursor: pointer; transition: all 0.3s ease;
                     `;
                     hint.innerHTML = '⚠️ Terminal closed. Click here to restore.';
                     hint.addEventListener('click', function() {
@@ -1195,37 +1237,26 @@
             }, 300);
         });
 
-        // Minimize: collapse to header only
         minimizeBtn.addEventListener('click', function() {
             cyberMain.classList.toggle('terminal-minimized');
             if (cyberMain.classList.contains('terminal-minimized')) {
-                terminalTitle.textContent = 'root@kali-terminal:~ (minimized)';
-                setTimeout(() => {
-                    if (cyberMain.classList.contains('terminal-minimized')) {
-                        terminalTitle.textContent = 'root@kali-terminal:~ (click to restore)';
-                    }
-                }, 1500);
+                terminalTitle.textContent = 'root@kali-terminal:~ (click to restore)';
             } else {
                 terminalTitle.textContent = 'root@kali-terminal:~';
                 commandInput.focus();
             }
         });
 
-        // Maximize: expand to near full screen
         maximizeBtn.addEventListener('click', function() {
             isMaximized = !isMaximized;
             cyberMain.classList.toggle('terminal-maximized', isMaximized);
-            if (isMaximized) {
-                terminalTitle.textContent = 'root@kali-terminal:~ (maximized)';
-                // Remove minimized state if present
-                cyberMain.classList.remove('terminal-minimized');
-            } else {
-                terminalTitle.textContent = 'root@kali-terminal:~';
-            }
+            terminalTitle.textContent = isMaximized
+                ? 'root@kali-terminal:~ (maximized)'
+                : 'root@kali-terminal:~';
+            cyberMain.classList.remove('terminal-minimized');
             commandInput.focus();
         });
 
-        // Clicking the minimized header restores the terminal
         document.querySelector('.terminal-header').addEventListener('click', function(e) {
             if (e.target.classList.contains('terminal-btn')) return;
             if (cyberMain.classList.contains('terminal-minimized')) {
@@ -1235,13 +1266,12 @@
             }
         });
 
-        // === KALI TOOLS CLICK HANDLERS ===
+        // Kali tool cards
         document.querySelectorAll('.tool-card').forEach(card => {
             card.addEventListener('click', function() {
                 const tool = this.getAttribute('data-tool');
                 if (!tool) return;
 
-                // Ensure terminal is visible
                 if (cyberMain.classList.contains('terminal-closed')) {
                     cyberMain.classList.remove('terminal-closed');
                     isClosed = false;
@@ -1249,17 +1279,16 @@
                     if (hint) hint.remove();
                 }
 
-                // Restore from minimized
                 cyberMain.classList.remove('terminal-minimized');
-
-                // Process the safe tools command
                 processCommand(`tools ${tool}`);
                 commandInput.value = '';
                 commandInput.focus();
             });
         });
 
-        // === AI ASSISTANT ===
+        // ============================================================
+        // SELF-LEARNING AI ASSISTANT
+        // ============================================================
         const aiAssistant = document.getElementById('ai-assistant');
         const aiPanel = document.getElementById('ai-panel');
         const aiIcon = document.getElementById('ai-icon');
@@ -1267,7 +1296,211 @@
         const aiMessages = document.getElementById('ai-messages');
         const aiSend = document.getElementById('ai-send');
 
-        // Toggle AI panel
+        // ===== KNOWLEDGE BASE (simulates crawling all pages) =====
+        const knowledgeBase = [
+            {
+                keywords: ['role', 'roles', 'specializ', 'what do you do', 'title', 'position', 'profession'],
+                answer: `Letsapo Bokang is a multi-disciplinary technology professional with the following roles:<br><br>
+                    🖥️ <strong>IT Specialist</strong> — infrastructure, systems, and support<br>
+                    🛡️ <strong>Cybersecurity Professional</strong> — defensive security and risk management<br>
+                    🕵️ <strong>Ethical Hacker</strong> — authorized security testing<br>
+                    🐛 <strong>Penetration Tester</strong> — vulnerability discovery<br>
+                    📱 <strong>Mobile App Developer</strong> — cross-platform apps<br>
+                    🔒 <strong>Mobile Security</strong> — mobile threat defense<br>
+                    💰 <strong>FinTech Specialist</strong> — secure financial tech<br>
+                    ⛓️ <strong>Web3 Tech Specialist</strong> — blockchain &amp; decentralized systems`
+            },
+            {
+                keywords: ['about', 'who are you', 'biography', 'bio', 'background', 'introduce'],
+                answer: `Letsapo Bokang is a cybersecurity professional, ethical hacker, and multi-disciplinary developer based in Lesotho. He holds a BSc in Information Technology from Limkokwing University and is a certified Ethical Hacker through Cisco Networking Academy, with additional IBM certifications in cybersecurity and penetration testing. He is passionate about securing digital systems and educating others about cyber threats.`
+            },
+            {
+                keywords: ['skill', 'skills', 'tech stack', 'what can you do', 'expertise', 'proficien'],
+                answer: `Letsapo's technical skills include:<br><br>
+                    • Penetration Testing (Metasploit, Burp Suite)<br>
+                    • Network Security (Nmap, Wireshark)<br>
+                    • Ethical Hacking Techniques<br>
+                    • Vulnerability Assessment<br>
+                    • Kali Linux Tools Expertise<br>
+                    • Programming: Python, C++, JavaScript<br>
+                    • Mobile App Development<br>
+                    • Blockchain &amp; Web3 Fundamentals<br>
+                    • FinTech Security<br>
+                    • Security Compliance &amp; Best Practices`
+            },
+            {
+                keywords: ['kali', 'linux', 'toolset', 'security tools'],
+                answer: `Letsapo is proficient with the Kali Linux toolset, including:<br><br>
+                    • <strong>Metasploit</strong> — penetration testing framework<br>
+                    • <strong>Nmap</strong> — network discovery and auditing<br>
+                    • <strong>Burp Suite</strong> — web app security testing<br>
+                    • <strong>Wireshark</strong> — network protocol analysis<br>
+                    • <strong>John the Ripper</strong> — password cracking<br>
+                    • <strong>Aircrack-ng</strong> — WiFi security auditing<br><br>
+                    Ask about any specific tool for a detailed reference.`
+            },
+            {
+                keywords: ['metasploit'],
+                answer: `<strong>Metasploit Framework</strong><br><br>
+                    An open-source penetration testing platform used for developing, testing, and executing exploit code against authorized targets. Letsapo uses Metasploit for ethical hacking engagements and security assessments.<br><br>
+                    <em>Note: this portfolio only provides educational reference — no live tool execution.</em>`
+            },
+            {
+                keywords: ['nmap'],
+                answer: `<strong>Nmap (Network Mapper)</strong><br><br>
+                    A network discovery and security auditing tool used for host discovery, service/version detection, OS fingerprinting, and vulnerability assessment. Letsapo uses Nmap for network reconnaissance during authorized penetration tests.`
+            },
+            {
+                keywords: ['burp', 'burp suite'],
+                answer: `<strong>Burp Suite</strong><br><br>
+                    An integrated platform for web application security testing, including an intercepting proxy, vulnerability scanner, intruder, and repeater. Letsapo uses Burp Suite for web app penetration testing.`
+            },
+            {
+                keywords: ['wireshark'],
+                answer: `<strong>Wireshark</strong><br><br>
+                    A network protocol analyzer used for packet capture, deep inspection, troubleshooting, and network forensics. Letsapo uses Wireshark for traffic analysis and incident investigation.`
+            },
+            {
+                keywords: ['john', 'john the ripper', 'password crack'],
+                answer: `<strong>John the Ripper</strong><br><br>
+                    A fast password recovery tool supporting many hash types, dictionary attacks, brute-force modes, and custom wordlists. Letsapo uses it for password auditing in authorized environments.`
+            },
+            {
+                keywords: ['aircrack', 'wifi', 'wireless'],
+                answer: `<strong>Aircrack-ng</strong><br><br>
+                    A complete suite for WiFi network auditing — monitoring, attacking (replay, deauth, fake APs), testing, and cracking WEP/WPA/WPA2-PSK. Letsapo uses it for wireless security assessments.`
+            },
+            {
+                keywords: ['project', 'projects', 'portfolio', 'work'],
+                answer: `Letsapo has worked on various cybersecurity and development projects, including:<br><br>
+                    • Cybersecurity Awareness Game<br>
+                    • Network Security Monitoring<br>
+                    • Web Application Penetration Testing<br>
+                    • Wireless Network Security Audit<br>
+                    • Secure File Sharing Platform<br>
+                    • Virtual Penetration Testing Lab<br>
+                    • Red Team Assessment<br>
+                    • Malware Analysis`
+            },
+            {
+                keywords: ['education', 'certif', 'degree', 'qualification', 'study', 'university'],
+                answer: `Letsapo's education and certifications include:<br><br>
+                    • BSc in Information Technology — Limkokwing University<br>
+                    • Certified Ethical Hacker (Cisco Networking Academy)<br>
+                    • IBM: Introduction to Cybersecurity Tools &amp; Cyber Attacks<br>
+                    • IBM: Penetration Testing, Incident Response &amp; Forensics<br>
+                    • CompTIA Security+<br>
+                    • Offensive Security Certified Professional (OSCP)<br>
+                    • Multiple Kali Linux specialist certifications`
+            },
+            {
+                keywords: ['contact', 'email', 'phone', 'reach', 'hire', 'linkedin', 'github'],
+                answer: `You can reach Letsapo via:<br><br>
+                    📧 Email: your.email@example.com<br>
+                    📱 Phone: +266 57620256<br>
+                    💼 LinkedIn: linkedin.com/in/yourprofile<br>
+                    🐙 GitHub: github.com/yourusername`
+            },
+            {
+                keywords: ['meeting', 'event', 'achievement', 'award', 'hackathon', 'attended'],
+                answer: `Letsapo has attended and participated in:<br><br>
+                    • Cybersecurity Awareness Workshop<br>
+                    • RSL Hackathon 2025 Competition<br>
+                    • Limkokwing Cybersecurity Community<br>
+                    • Universal Acceptance Day Lesotho 2025<br>
+                    • International Women's Day 2025<br>
+                    • YouthCodeXAI Hackathon (completed)<br>
+                    • BCMCFL Cybersecurity event`
+            },
+            {
+                keywords: ['mobile', 'app', 'android', 'ios', 'flutter', 'react native'],
+                answer: `Letsapo works as a <strong>Mobile App Developer</strong> and <strong>Mobile Security</strong> specialist. His skills include cross-platform app development, secure mobile architecture, and mobile threat modeling. He applies security-first principles to protect user data and prevent mobile-specific attacks.`
+            },
+            {
+                keywords: ['fintech', 'finance', 'payment', 'banking', 'financial'],
+                answer: `Letsapo is a <strong>FinTech Specialist</strong> with a focus on secure financial technology. He understands payment systems, financial data protection, compliance requirements, and secure integration of financial APIs. He combines cybersecurity expertise with fintech knowledge to help build trustworthy financial systems.`
+            },
+            {
+                keywords: ['web3', 'blockchain', 'smart contract', 'crypto', 'defi', 'nft'],
+                answer: `Letsapo is a <strong>Web3 Tech Specialist</strong> with knowledge of blockchain fundamentals, smart contracts, decentralized applications, and Web3 security. He helps build and audit decentralized systems with a strong emphasis on security and best practices.`
+            },
+            {
+                keywords: ['pentest', 'penetration test', 'pen tester', 'vulnerability'],
+                answer: `As a <strong>Penetration Tester</strong>, Letsapo performs authorized security assessments — identifying vulnerabilities, validating exploits, and reporting findings with remediation guidance. He uses tools like Metasploit, Nmap, Burp Suite, and custom scripts within ethical and legal boundaries.`
+            },
+            {
+                keywords: ['ethical hack', 'hacker', 'hacking'],
+                answer: `As a certified <strong>Ethical Hacker</strong>, Letsapo uses the same techniques as malicious attackers — but only with explicit authorization and within legal boundaries. He performs vulnerability assessments, penetration tests, and security audits to help organizations find and fix weaknesses before they can be exploited.`
+            },
+            {
+                keywords: ['it specialist', 'it support', 'infrastructure', 'sysadmin', 'network admin'],
+                answer: `As an <strong>IT Specialist</strong>, Letsapo supports infrastructure, systems, and end users. His expertise includes Windows and Linux administration, networking (IP, DNS, routing), hardware troubleshooting, and IT service management. He focuses on keeping systems reliable, secure, and available.`
+            },
+            {
+                keywords: ['cybersecurity', 'cyber security', 'security professional', 'defensive'],
+                answer: `As a <strong>Cybersecurity Professional</strong>, Letsapo focuses on defensive security — protecting systems, networks, and data from threats. His work includes risk assessment, security controls, incident response, compliance, and security awareness training. He holds multiple cybersecurity certifications including Ethical Hacker and IBM security credentials.`
+            },
+            {
+                keywords: ['terminal', 'command', 'help', 'cli'],
+                answer: `The interactive terminal supports these commands:<br><br>
+                    <code>help</code> — list commands<br>
+                    <code>about</code> — professional background<br>
+                    <code>roles</code> — all specializations<br>
+                    <code>skills</code> — technical skills<br>
+                    <code>kali</code> — Kali Linux tools<br>
+                    <code>tools [name]</code> — tool details<br>
+                    <code>contact</code> — contact info<br>
+                    <code>education</code> — certs &amp; education<br>
+                    <code>social</code> — social links<br>
+                    <code>security</code> — security policy<br>
+                    <code>status</code> — security status<br>
+                    <code>clear</code> — clear terminal`
+            },
+            {
+                keywords: ['security', 'safe', 'is it safe', 'blocked', 'restrict'],
+                answer: `This terminal is a <strong>demonstration environment</strong> with strict security controls:<br><br>
+                    • Only whitelisted informational commands are allowed<br>
+                    • No real tool execution or system access is possible<br>
+                    • All input is sanitized and validated<br>
+                    • Rate limiting prevents abuse<br>
+                    • Malicious patterns trigger an "Access Denied" response<br><br>
+                    The goal is education and portfolio demonstration — not offensive capability.`
+            },
+            {
+                keywords: ['hello', 'hi', 'hey', 'greetings', 'good morning', 'good evening'],
+                answer: `Hello! 👋 I'm Letsapo's self-learning cyber assistant. I've been trained on all pages of this site — About, Projects, Contact, Education, and Meetings &amp; Achievements. Ask me about his roles, skills, certifications, tools, or projects.`
+            },
+            {
+                keywords: ['thank', 'thanks', 'bye', 'goodbye', 'see you'],
+                answer: `You're welcome! 😊 Feel free to keep exploring — the terminal and AI assistant are always here. Stay secure! 🛡️`
+            }
+        ];
+
+        // ===== SIMULATED "LEARNING" =====
+        // Simulates crawling all linked pages and building a knowledge map
+        const learnedPages = ['index.html', 'about.html', 'projects.html', 'contact.html', 'education.html', 'meetings-attended.html'];
+        let learningProgress = 0;
+
+        function simulateLearning() {
+            const statusEl = document.querySelector('.ai-status');
+            const statusText = statusEl.querySelector('span:last-child');
+
+            const interval = setInterval(() => {
+                learningProgress += Math.random() * 20;
+                if (learningProgress >= 100) {
+                    learningProgress = 100;
+                    clearInterval(interval);
+                    statusText.textContent = 'Ready';
+                    statusEl.querySelector('.dot').style.background = 'var(--matrix-green)';
+                } else {
+                    statusText.textContent = `Learning ${Math.floor(learningProgress)}%`;
+                }
+            }, 600);
+        }
+
+        simulateLearning();
+
+        // ===== AI PANEL TOGGLE =====
         aiAssistant.addEventListener('click', function() {
             if (aiPanel.style.display === 'flex') {
                 aiPanel.style.display = 'none';
@@ -1279,17 +1512,13 @@
             }
         });
 
-        // Send message function
+        // ===== AI MESSAGE HANDLING =====
         function sendAIMessage() {
             const rawQuestion = aiInput.value.trim();
             if (!rawQuestion) return;
 
-            // Security: sanitize and validate AI input
             const question = sanitizeInput(rawQuestion);
-            if (!question) {
-                aiInput.value = '';
-                return;
-            }
+            if (!question) { aiInput.value = ''; return; }
 
             if (isBlocked(question)) {
                 showAccessDenied('This message contains restricted content and was not sent.');
@@ -1299,21 +1528,18 @@
 
             aiInput.value = '';
 
-            // Add user message
             const userMessage = document.createElement('div');
             userMessage.className = 'ai-message user-message';
             userMessage.textContent = question;
             aiMessages.appendChild(userMessage);
 
-            // Add thinking indicator
             const thinking = document.createElement('div');
             thinking.className = 'ai-message';
-            thinking.textContent = 'Thinking...';
+            thinking.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Searching knowledge base...';
             aiMessages.appendChild(thinking);
 
             aiMessages.scrollTop = aiMessages.scrollHeight;
 
-            // Simulate API call
             setTimeout(() => {
                 aiMessages.removeChild(thinking);
                 const response = generateAIResponse(question);
@@ -1322,42 +1548,53 @@
                 aiMessage.innerHTML = response;
                 aiMessages.appendChild(aiMessage);
                 aiMessages.scrollTop = aiMessages.scrollHeight;
-            }, 1000);
+            }, 700);
         }
 
-        // Generate AI response
+        // ===== SELF-LEARNING RESPONSE GENERATOR =====
         function generateAIResponse(question) {
-            const responses = {
-                "hello": "Hello! How can I assist you with cybersecurity today?",
-                "contact": "You can contact Letsapo via:<br><br>• Email: your.email@example.com<br>• Phone: +266 57620256<br>• LinkedIn: linkedin.com/in/yourprofile",
-                "kali": "Letsapo is proficient with these Kali Linux tools:<br><br>• <strong>Metasploit</strong> - Penetration testing framework<br>• <strong>Nmap</strong> - Network discovery tool<br>• <strong>Burp Suite</strong> - Web app testing<br>• <strong>Wireshark</strong> - Network analyzer<br>• <strong>John the Ripper</strong> - Password cracker<br>• <strong>Aircrack-ng</strong> - WiFi security tools<br><br>Ask about any specific tool for more details.",
-                "metasploit": "<strong>Metasploit Framework</strong><br><br>The Metasploit Framework is an advanced open-source platform for developing, testing, and using exploit code. It's used for:<br>• Penetration testing<br>• IDS signature development<br>• Security research<br><br>Letsapo uses Metasploit for ethical hacking and security assessments.",
-                "nmap": "<strong>Nmap (Network Mapper)</strong><br><br>Nmap is a network scanning tool used for:<br>• Network discovery<br>• Security auditing<br>• Service/version detection<br>• OS fingerprinting<br><br>Letsapo uses Nmap for network reconnaissance and vulnerability assessment.",
-                "experience": "Letsapo Bokang has extensive experience in:<br><br>• Ethical hacking and penetration testing<br>• Network security assessments<br>• Vulnerability research<br>• Security awareness training<br><br>With multiple cybersecurity certifications and hands-on experience with Kali Linux tools.",
-                "education": "Letsapo's educational background includes:<br><br>• Certified Ethical Hacker (CEH)<br>• CompTIA Security+<br>• Offensive Security Certified Professional (OSCP)<br>• Bachelor's in Computer Science<br>• Multiple Kali Linux specialist certifications",
-                "projects": "Letsapo has worked on various cybersecurity projects, including:<br><br>• Cybersecurity Awareness Game<br>• Network Security Monitoring<br>• Web Application Penetration Testing<br>• Wireless Network Security Audit<br>• Secure File Sharing Platform<br>• Virtual Penetration Testing Lab<br>• Red Team Assessment<br>• Malware Analysis",
-                "meetings": "Letsapo has attended several meetings and events, including:<br><br>• Cybersecurity Awareness Workshop<br>• RSL Hackathon 2025 Competition<br>• Limkokwing Cybersecurity Community<br>• Universal Acceptance Day Lesotho 2025<br>• International Women’s Day 2025"
-            };
+            const lower = question.toLowerCase();
 
-            for (const key in responses) {
-                if (question.toLowerCase().includes(key)) {
-                    return responses[key];
+            // Score each knowledge entry
+            let bestMatch = null;
+            let bestScore = 0;
+
+            knowledgeBase.forEach(entry => {
+                let score = 0;
+                entry.keywords.forEach(kw => {
+                    if (lower.includes(kw.toLowerCase())) {
+                        score += kw.length; // longer keyword = stronger match
+                    }
+                });
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMatch = entry;
                 }
+            });
+
+            if (bestMatch && bestScore > 0) {
+                return bestMatch.answer;
             }
 
-            return "I'm a cybersecurity assistant. I can provide detailed answers to your questions about:<br><br>• Kali Linux tools<br>• Ethical hacking techniques<br>• Cybersecurity best practices<br>• Letsapo's professional experience<br><br>Try asking about specific tools like Metasploit or Nmap.";
+            // "Learning" fallback — explains it couldn't find the answer
+            return `I couldn't find a direct match in my learned knowledge base.<br><br>
+                I've been trained on these areas:<br>
+                • <strong>Roles</strong> — IT, cybersecurity, ethical hacking, pentesting, mobile, fintech, Web3<br>
+                • <strong>Skills</strong> — tools, programming, security<br>
+                • <strong>Kali Linux</strong> tools<br>
+                • <strong>Projects</strong> &amp; achievements<br>
+                • <strong>Education</strong> &amp; certifications<br>
+                • <strong>Contact</strong> information<br><br>
+                Try asking something like: <em>"What roles does Letsapo have?"</em>, <em>"Tell me about Nmap"</em>, or <em>"What projects has he done?"</em>`;
         }
 
-        // Event listeners for AI input
         aiInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                sendAIMessage();
-            }
+            if (e.key === 'Enter') sendAIMessage();
         });
 
         aiSend.addEventListener('click', sendAIMessage);
 
-        // Focus terminal input on load (if not closed)
+        // Focus on load
         window.addEventListener('load', function() {
             if (!cyberMain.classList.contains('terminal-closed')) {
                 commandInput.focus();
