@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>📡 Achievements | Letsapo Bokang - Cybersecurity Specialist</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
     <style>
         :root {
             --neon-blue: #00f0ff;
@@ -13,8 +13,12 @@
             --matrix-green: #00ff88;
             --dark-bg: #0a0a12;
             --terminal-bg: rgba(10, 10, 18, 0.9);
+            --gold: #ffd700;
+            --danger: #ff5f56;
             --glow: 0 0 15px;
         }
+
+        /* === CYBERPUNK BODY === */
         body {
             margin: 0;
             padding: 0;
@@ -26,42 +30,149 @@
                 radial-gradient(circle at 90% 80%, rgba(189, 0, 255, 0.05) 0%, transparent 20%);
             overflow-x: hidden;
             min-height: 100vh;
+            position: relative;
         }
+
+        #binaryCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.55;
+        }
+
+        /* === CYBER-HEADER === */
         header {
             background: rgba(10, 10, 18, 0.8);
             border-bottom: 1px solid var(--neon-blue);
             box-shadow: var(--glow) var(--neon-blue);
-            padding: 1.5rem 0;
+            padding: 1.5rem 0 1rem;
             text-align: center;
+            position: relative;
+            z-index: 10;
         }
+
         .cyber-title {
             font-family: 'Orbitron', sans-serif;
             font-size: 3rem;
+            margin: 0;
             background: linear-gradient(90deg, var(--neon-blue), var(--cyber-purple));
             -webkit-background-clip: text;
+            background-clip: text;
             color: transparent;
             letter-spacing: 3px;
             text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
             animation: flicker 3s infinite alternate;
         }
+
         @keyframes flicker {
             0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-                text-shadow: 
+                text-shadow:
                     0 0 5px var(--neon-blue),
                     0 0 10px var(--cyber-purple),
                     0 0 20px rgba(0, 240, 255, 0.3);
             }
             20%, 24%, 55% { text-shadow: none; }
         }
+
+        /* === UNIFIED ROLE BADGES === */
+        .role-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1.2rem auto 0.5rem;
+            max-width: 1000px;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 50px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            cursor: default;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(10, 10, 18, 0.75);
+            backdrop-filter: blur(6px);
+            animation: badgeFloat 4s ease-in-out infinite;
+        }
+
+        .role-badge:nth-child(2n) { animation-delay: 0.3s; }
+        .role-badge:nth-child(3n) { animation-delay: 0.7s; }
+        .role-badge:nth-child(5n) { animation-delay: 1.1s; }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .role-badge::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--badge-color, var(--matrix-green)), transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.85;
+        }
+
+        .role-badge:hover {
+            transform: translateY(-7px) scale(1.06);
+            box-shadow: 0 0 20px var(--badge-color, var(--matrix-green)), 0 0 50px rgba(0, 240, 255, 0.12);
+            border-color: var(--badge-color, var(--matrix-green));
+        }
+
+        .role-badge i {
+            font-size: 0.95rem;
+            color: var(--badge-color, var(--matrix-green));
+            filter: drop-shadow(0 0 5px var(--badge-color, var(--matrix-green)));
+        }
+
+        .role-badge .role-text {
+            background: linear-gradient(90deg, #fff, var(--badge-color, var(--matrix-green)));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .rb-it { --badge-color: #00f0ff; }
+        .rb-cyber { --badge-color: #00ff88; }
+        .rb-ethical { --badge-color: #bd00ff; }
+        .rb-pentest { --badge-color: #ff5f56; }
+        .rb-mobile-app { --badge-color: #ffd700; }
+        .rb-mobile-sec { --badge-color: #ff8c00; }
+        .rb-fintech { --badge-color: #00c8ff; }
+        .rb-web3 { --badge-color: #e056fd; }
+
+        /* === NAVIGATION === */
         nav ul {
             list-style: none;
             padding: 0;
-            margin: 1.5rem 0 0;
+            margin: 1.2rem 0 0;
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 1.5rem;
         }
+
         nav ul li a {
             text-decoration: none;
             color: white;
@@ -74,12 +185,19 @@
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
+
         nav ul li a:hover {
             background: rgba(0, 240, 255, 0.1);
             box-shadow: 0 0 15px var(--neon-blue);
             transform: translateY(-3px);
         }
+
+        nav ul li a i { color: var(--matrix-green); }
+
         nav ul li a::before {
             content: '';
             position: absolute;
@@ -92,22 +210,42 @@
             opacity: 0;
             transition: all 0.5s ease;
         }
+
         nav ul li a:hover::before {
             opacity: 0.6;
             animation: shine 1.5s infinite;
         }
+
         @keyframes shine {
             0% { transform: rotate(30deg) translate(-30%, -30%); }
             100% { transform: rotate(30deg) translate(30%, 30%); }
         }
+
+        /* === SECURITY BADGE === */
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--matrix-green);
+            border-radius: 20px;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            color: var(--matrix-green);
+            margin-top: 1rem;
+        }
+
+        /* === MAIN CONTENT === */
         main {
             max-width: 1000px;
             margin: 3rem auto;
             padding: 0 2rem;
+            position: relative;
+            z-index: 2;
         }
-        .achievements-section {
-            margin-bottom: 3rem;
-        }
+
+        .achievements-section { margin-bottom: 3rem; }
+
         .section-title {
             font-family: 'Orbitron', sans-serif;
             color: var(--neon-blue);
@@ -116,12 +254,14 @@
             margin-bottom: 1.5rem;
             font-size: 1.8rem;
         }
+
         .meetings-grid, .certificates-grid, .leadership-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 2rem;
             margin-top: 2rem;
         }
+
         .meeting-card, .certificate-card, .leadership-card {
             background: var(--terminal-bg);
             border: 1px solid var(--matrix-green);
@@ -130,11 +270,13 @@
             transition: all 0.3s ease;
             position: relative;
         }
+
         .meeting-card:hover, .certificate-card:hover, .leadership-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 10px 20px rgba(0, 255, 136, 0.2);
             border-color: var(--neon-blue);
         }
+
         .meeting-card h3, .certificate-card h3, .leadership-card h3 {
             font-family: 'Orbitron', sans-serif;
             color: var(--neon-blue);
@@ -143,6 +285,7 @@
             border-bottom: 1px solid rgba(0, 255, 136, 0.3);
             padding-bottom: 0.5rem;
         }
+
         .meeting-link, .certificate-link {
             display: inline-block;
             margin-top: 1rem;
@@ -151,6 +294,7 @@
             font-weight: 600;
             position: relative;
         }
+
         .meeting-link::after, .certificate-link::after {
             content: '';
             position: absolute;
@@ -161,27 +305,27 @@
             background: var(--neon-blue);
             transition: width 0.3s ease;
         }
-        .meeting-link:hover, .certificate-link:hover {
-            color: var(--neon-blue);
-        }
-        .meeting-link:hover::after, .certificate-link:hover::after {
-            width: 100%;
-        }
+
+        .meeting-link:hover, .certificate-link:hover { color: var(--neon-blue); }
+        .meeting-link:hover::after, .certificate-link:hover::after { width: 100%; }
+
         .meeting-icon, .certificate-icon, .leadership-icon {
             font-size: 2rem;
             color: var(--matrix-green);
             margin-bottom: 1rem;
         }
-        /* Unified Image Grid Styles */
+
+        /* Unified Image Grid */
         .image-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1rem;
             margin: 1.5rem 0;
         }
+
         .grid-image {
             width: 100%;
-            height: 200px; /* Constant height */
+            height: 200px;
             border-radius: 5px;
             border: 1px solid var(--neon-blue);
             box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
@@ -193,6 +337,7 @@
             color: var(--matrix-green);
             font-size: 2rem;
         }
+
         .placeholder-image {
             background: linear-gradient(45deg, rgba(0, 240, 255, 0.1), rgba(189, 0, 255, 0.1));
             border: 2px dashed var(--neon-blue);
@@ -202,6 +347,7 @@
             color: var(--matrix-green);
             font-size: 2rem;
         }
+
         .mentoring-highlight {
             background: var(--terminal-bg);
             border: 1px solid var(--cyber-purple);
@@ -211,6 +357,7 @@
             position: relative;
             overflow: hidden;
         }
+
         .mentoring-highlight::before {
             content: '';
             position: absolute;
@@ -221,6 +368,7 @@
             background: linear-gradient(135deg, rgba(189, 0, 255, 0.1) 0%, transparent 100%);
             z-index: 0;
         }
+
         .mentoring-highlight h3 {
             font-family: 'Orbitron', sans-serif;
             color: var(--cyber-purple);
@@ -228,9 +376,9 @@
             font-size: 1.5rem;
             position: relative;
         }
-        .mentoring-highlight p {
-            position: relative;
-        }
+
+        .mentoring-highlight p { position: relative; }
+
         .event-highlight {
             margin: 2rem 0;
             padding: 1.5rem;
@@ -238,11 +386,13 @@
             border: 1px solid var(--neon-blue);
             border-radius: 8px;
         }
+
         .event-highlight h3 {
             color: var(--matrix-green);
             font-family: 'Orbitron', sans-serif;
         }
-        /* Updated Presidency Card with Image */
+
+        /* Presidency Card */
         .presidency-card {
             background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(189, 0, 255, 0.1));
             border: 2px solid var(--cyber-purple);
@@ -253,6 +403,7 @@
             position: relative;
             overflow: hidden;
         }
+
         .presidency-card::before {
             content: '';
             position: absolute;
@@ -263,10 +414,12 @@
             background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, transparent 100%);
             z-index: 0;
         }
+
         .presidency-card-content {
             position: relative;
             z-index: 1;
         }
+
         .presidency-image {
             width: 100%;
             max-width: 400px;
@@ -278,6 +431,7 @@
             margin: 1rem auto;
             display: block;
         }
+
         .presidency-card h3 {
             color: var(--neon-blue);
             font-family: 'Orbitron', sans-serif;
@@ -285,6 +439,7 @@
             margin-bottom: 1rem;
             position: relative;
         }
+
         .presidency-icon {
             font-size: 3rem;
             color: var(--cyber-purple);
@@ -292,11 +447,78 @@
             animation: pulse 2s infinite;
             position: relative;
         }
+
         .presidency-card p {
             position: relative;
             max-width: 800px;
             margin: 0 auto;
         }
+
+        /* === TERMINAL CALLOUT === */
+        .terminal-callout {
+            margin-top: 2.5rem;
+            padding: 1.5rem;
+            border: 1px dashed var(--neon-blue);
+            border-radius: 8px;
+            background: rgba(0, 240, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            transition: all 0.3s ease;
+        }
+
+        .terminal-callout:hover {
+            background: rgba(0, 240, 255, 0.08);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+        }
+
+        .terminal-callout .tc-icon {
+            font-size: 2.2rem;
+            color: var(--matrix-green);
+            filter: drop-shadow(0 0 8px var(--matrix-green));
+        }
+
+        .terminal-callout .tc-body {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .terminal-callout h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin: 0 0 0.3rem 0;
+            font-size: 1.1rem;
+        }
+
+        .terminal-callout p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .terminal-callout .tc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 6px;
+            background: var(--matrix-green);
+            color: #0a0a12;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .terminal-callout .tc-btn:hover {
+            filter: brightness(1.15);
+            box-shadow: 0 0 20px var(--matrix-green);
+            transform: translateY(-2px);
+        }
+
+        /* === FOOTER === */
         footer {
             background: rgba(10, 10, 18, 0.8);
             border-top: 1px solid var(--neon-blue);
@@ -304,261 +526,343 @@
             text-align: center;
             padding: 1.5rem;
             margin-top: 3rem;
+            position: relative;
+            z-index: 2;
         }
+
         .cyber-footer {
             font-size: 1rem;
             letter-spacing: 1px;
         }
+
         .shield-icon {
             display: inline-block;
             margin-left: 10px;
             animation: pulse 2s infinite, rotate 10s linear infinite;
         }
+
         @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.2); }
             100% { transform: scale(1); }
         }
+
         @keyframes rotate {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        @media (max-width: 992px) {
-            .image-grid {
-                grid-template-columns: repeat(2, 1fr);
+
+        /* === ACCESSIBILITY: REDUCED MOTION === */
+        @media (prefers-reduced-motion: reduce) {
+            .cyber-title,
+            .role-badge,
+            .shield-icon,
+            .presidency-icon,
+            nav ul li a::before {
+                animation: none !important;
             }
+            #binaryCanvas { display: none; }
         }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .image-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
         @media (max-width: 768px) {
             .cyber-title { font-size: 2.2rem; }
             nav ul { flex-direction: column; gap: 1rem; }
             .meetings-grid, .certificates-grid, .leadership-grid { grid-template-columns: 1fr; }
-            .image-grid {
-                grid-template-columns: 1fr;
-            }
-            .grid-image, .presidency-image {
-                height: 180px; /* Slightly smaller on mobile */
-            }
+            .image-grid { grid-template-columns: 1fr; }
+            .grid-image, .presidency-image { height: 180px; }
+            .role-badge { font-size: 0.75rem; padding: 0.4rem 0.8rem; }
+            .terminal-callout { flex-direction: column; text-align: center; }
         }
+
         @media (max-width: 480px) {
             .cyber-title { font-size: 1.8rem; }
-            .grid-image, .presidency-image {
-                height: 150px; /* Even smaller for very small screens */
-            }
+            .grid-image, .presidency-image { height: 150px; }
         }
     </style>
 </head>
 <body>
-<header>
-    <h1 class="cyber-title">ACHIEVEMENTS</h1>
-    <nav>
-        <ul>
-            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
-            <li><a href="about.html"><i class="fas fa-user-secret"></i> About</a></li>
-            <li><a href="projects.html"><i class="fas fa-code"></i> Projects</a></li>
-            <li><a href="contact.html"><i class="fas fa-terminal"></i> Contact</a></li>
-            <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
-            <li><a href="meetings-attended.html"><i class="fas fa-calendar-check"></i> Meetings</a></li>
-        </ul>
-    </nav>
-</header>
+    <canvas id="binaryCanvas" aria-hidden="true"></canvas>
 
-<main>
-    <!-- Leadership Achievement -->
-    <div class="presidency-card">
-        <div class="presidency-card-content">
-            <div class="presidency-icon"><i class="fas fa-crown"></i></div>
-            <h3>Appointed CyberSquad President 2025/2026</h3>
-            <img src="structure.jpeg" alt="CyberSquad Presidential Structure" class="presidency-image">
-            <p>Honored to be appointed as the President of CyberSquad for the academic year 2025/2026, leading initiatives to promote cybersecurity awareness and technical excellence among students. Responsible for coordinating events, workshops, and mentoring programs to build a strong cybersecurity community.</p>
-        </div>
-    </div>
+    <header>
+        <h1 class="cyber-title">ACHIEVEMENTS</h1>
 
-    <!-- Mentoring Achievements -->
-    <div class="achievements-section">
-        <h2 class="section-title">Mentoring Achievements</h2>
-        
-        <div class="mentoring-highlight">
-            <h3>Code4Health 2025 - 1st Place Winners</h3>
-            <p>Successfully mentored <strong>Innovation Minds</strong>, a team of high school students from Lancer's Gap High School, who won <strong>1st Prize ($300)</strong> in the Code4Health 2025 competition organized by Eclipse Foundation and Girls Coding Academy.</p>
-            
-            <div class="image-grid">
-                <img src="hack4healthpost.jpg" alt="Code4Health Competition Info" class="grid-image">
-                <img src="hack4health2.jpg" alt="Innovation Minds Winning Team" class="grid-image">
-                <img src="hack4health3.jpeg" alt="Code4Health Event" class="grid-image">
-            </div>
-            
-            <p>The competition focused on developing innovative solutions for health and wellness, and my mentees demonstrated exceptional creativity and technical skills in their winning project.</p>
+        <!-- === UNIFIED ROLE BADGES === -->
+        <div class="role-badges">
+            <span class="role-badge rb-it"><i class="fas fa-network-wired"></i><span class="role-text">IT Specialist</span></span>
+            <span class="role-badge rb-cyber"><i class="fas fa-user-shield"></i><span class="role-text">Cybersecurity Professional</span></span>
+            <span class="role-badge rb-ethical"><i class="fas fa-user-secret"></i><span class="role-text">Ethical Hacker</span></span>
+            <span class="role-badge rb-pentest"><i class="fas fa-bug"></i><span class="role-text">Penetration Tester</span></span>
+            <span class="role-badge rb-mobile-app"><i class="fas fa-mobile-alt"></i><span class="role-text">Mobile App Developer</span></span>
+            <span class="role-badge rb-mobile-sec"><i class="fas fa-lock"></i><span class="role-text">Mobile Security</span></span>
+            <span class="role-badge rb-fintech"><i class="fas fa-coins"></i><span class="role-text">FinTech Specialist</span></span>
+            <span class="role-badge rb-web3"><i class="fas fa-cubes"></i><span class="role-text">Web3 Tech Specialist</span></span>
         </div>
 
-        <div class="mentoring-highlight">
-            <h3>Mandela Day Coding Challenge 2025</h3>
-            <p>Mentored multiple student teams in the annual Mandela Day Coding Challenge, fostering problem-solving skills and computational thinking among young coders.</p>
-            
-            <div class="image-grid">
-                <img src="mandela1.jpeg" alt="Mandela Day Challenge Workshop" class="grid-image">
-                <img src="mandela2.jpeg" alt="Student Projects Presentation" class="grid-image">
-                <img src="mandela3.jpeg" alt="Challenge Winners" class="grid-image">
-            </div>
-            
-            <p>Guided students through project development, debugging techniques, and presentation skills, resulting in several teams reaching the finals of the competition.</p>
-        </div>
-    </div>
-
-    <!-- Special Events -->
-    <div class="achievements-section">
-        <h2 class="section-title">Special Events & Conferences</h2>
-        
-        <div class="event-highlight">
-            <h3>DevFest 2025 - Google Developer Groups</h3>
-            <p>Attended DevFest 2025 held at Kick4Life Hall, featuring workshops on modern web technologies, cloud computing, and AI/ML applications.</p>
-            
-            <div class="image-grid">
-                <img src="devfest1.jpeg" alt="DevFest Main Session" class="grid-image">
-                <img src="devfest2.jpeg" alt="Google Technologies Workshop" class="grid-image">
-                <img src="devfest3.jpeg" alt="Networking at DevFest" class="grid-image">
-            </div>
-            
-            <p>Connected with Google Developers Experts, participated in hands-on coding sessions, and learned about the latest Google technologies and developer tools.</p>
-        </div>
-
-        <div class="event-highlight">
-            <h3>Science Festival 2025 - Lehakoe Club</h3>
-            <p>Participated in the annual Science Festival showcasing innovative projects in STEM fields, with focus on cybersecurity demonstrations and tech education.</p>
-            
-            <div class="image-grid">
-                <img src="sciencefestival1.jpeg" alt="Science Festival Exhibition" class="grid-image">
-                <img src="sciencefestival2.jpeg" alt="Cybersecurity Demo" class="grid-image">
-                <div class="grid-image placeholder-image">
-                    <i class="fas fa-microscope"></i>
-                </div>
-            </div>
-            
-            <p>Engaged with young scientists, presented cybersecurity awareness materials, and promoted STEM education to secondary school students.</p>
-        </div>
-    </div>
-
-    <!-- Meetings Attended with Images -->
-    <div class="achievements-section">
-        <h2 class="section-title">Meetings & Workshops Attended</h2>
-        <div class="meetings-grid">
-            <!-- Dev Hackathon 4 Hour Coding Challenge -->
-            <div class="meeting-card">
-                <div class="meeting-icon"><i class="fas fa-bolt"></i></div>
-                <h3>Dev Hackathon 4 Hour Coding Challenge</h3>
-                <p>Participated in an intense 4-hour coding challenge that tested problem-solving skills, algorithmic thinking, and rapid prototyping under time pressure.</p>
-                
-                <div class="image-grid">
-                    <img src="devcode.jpg" alt="Hackathon Kickoff" class="grid-image">
-                    <img src="devcode2.jpg" alt="Coding Session" class="grid-image">
-                    <div class="grid-image placeholder-image">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                </div>
-                
-                <a href="https://web.facebook.com/share/p/YOUR_FACEBOOK_LINK_HERE/" class="meeting-link" target="_blank">
-                    <i class="fas fa-external-link-alt"></i> View Challenge Details
-                </a>
-            </div>
-
-            <div class="meeting-card">
-                <div class="meeting-icon"><i class="fas fa-shield-alt"></i></div>
-                <h3>Cybersecurity Awareness Workshop</h3>
-                <p>Attended an intensive workshop on modern cybersecurity threats and defense strategies.</p>
-                
-                <div class="image-grid">
-                    <div class="grid-image placeholder-image">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <div class="grid-image placeholder-image">
-                        <i class="fas fa-user-secret"></i>
-                    </div>
-                    <div class="grid-image placeholder-image">
-                        <i class="fas fa-users"></i>
-                    </div>
-                </div>
-                
-                <a href="https://web.facebook.com/share/p/18FtBKR1Nu/" class="meeting-link" target="_blank">
-                    <i class="fas fa-external-link-alt"></i> View Event Details
-                </a>
-            </div>
-
-            <div class="meeting-card">
-                <div class="meeting-icon"><i class="fas fa-laptop-code"></i></div>
-                <h3>RSL Hackathon 2025 Competition</h3>
-                <p>Competed to develop innovative solutions for Revenue Service Lesotho's Refund Payment System.</p>
-                
-                <div class="image-grid">
-                    <img src="RSL1.jpeg" alt="Hackathon Opening" class="grid-image">
-                    <img src="RSL2.jpeg" alt="Team Working Session" class="grid-image">
-                    <img src="RSL3.jpeg" alt="Final Presentation" class="grid-image">
-                </div>
-                
-                <a href="https://web.facebook.com/share/p/1FGQSfDToQ/" class="meeting-link" target="_blank">
-                    <i class="fas fa-external-link-alt"></i> View Competition Details
-                </a>
-            </div>
-
-            <div class="meeting-card">
-                <div class="meeting-icon"><i class="fas fa-users"></i></div>
-                <h3>Limkokwing Cybersecurity Community</h3>
-                <p>Helped establish a cybersecurity community to educate students about digital security and cybercrime prevention.</p>
-                
-                <div class="image-grid">
-                    <div class="grid-image placeholder-image">
-                        <i class="fas fa-user-friends"></i>
-                    </div>
-                    <div class="grid-image placeholder-image">
-                        <i class="fas fa-chalkboard-teacher"></i>
-                    </div>
-                    <div class="grid-image placeholder-image">
-                        <i class="fas fa-network-wired"></i>
-                    </div>
-                </div>
-                
-                <a href="https://www.facebook.com/61573200372027/posts/pfbid02v7RXtMZZ2AypkYgKEiLaheHSycfTM1TGdMzjKEy5mZGZy6ZAGGV8k8xdw7QFnVUjl/?app=fbl" class="meeting-link">
-                    <i class="fas fa-info-circle"></i> Community Initiative
-                </a>
-            </div>
-
-            <div class="meeting-card">
-                <div class="meeting-icon"><i class="fas fa-globe"></i></div>
-                <h3>Universal Acceptance Day Lesotho 2025</h3>
-                <p>Engaged with ISOC Lesotho, LCA, and ICANN at Victory Hall to promote digital inclusivity and awareness of multilingual domain names.</p>
-                
-                <div class="image-grid">
-                    <img src="Universal1.jpeg" alt="Opening Ceremony" class="grid-image">
-                    <img src="Universal2.jpeg" alt="Panel Discussion" class="grid-image">
-                    <img src="Universal3.jpeg" alt="Networking Session" class="grid-image">
-                </div>
-                
-                <a href="https://web.facebook.com/story.php?story_fbid=pfbid02FCRHBBwMJzvwRuKh4GbAoYo5TyUu2mHADaLojdSxxZUEfTbCr7VW9UKiU4QF5rGfl&id=61550515232529&mibextid=Nif5oz" class="meeting-link" target="_blank">
-                    <i class="fas fa-external-link-alt"></i> View Highlights
-                </a>
-            </div>
-
-            <div class="meeting-card">
-                <div class="meeting-icon"><i class="fas fa-female"></i></div>
-                <h3>International Women's Day 2025</h3>
-                <p>Participated in the event organized by Women Techmakers Ambassador Thabang Pinyane to celebrate women in tech and promote gender equality in STEM fields.</p>
-                
-                <div class="image-grid">
-                    <img src="humaninTech1.jpeg" alt="Keynote Speech" class="grid-image">
-                    <img src="humaninTech2.jpeg" alt="Women in Tech Panel" class="grid-image">
-                    <div class="grid-image placeholder-image">
-                        <i class="fas fa-female"></i>
-                    </div>
-                </div>
-                
-                <a href="https://web.facebook.com/story.php?story_fbid=pfbid02W6U6Xw8KZLu3B66KdvMBF7mrc7zht8L6q6aQ4RAxZZjEfKxUe9bnAfoVWtjDKPyWl&id=61550515232529&mibextid=Nif5oz" class="meeting-link" target="_blank">
-                    <i class="fas fa-external-link-alt"></i> View Celebration
-                </a>
+        <div>
+            <div class="security-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Session • Tools Restricted</span>
             </div>
         </div>
-    </div>
-</main>
 
-<footer>
-    <p class="cyber-footer">Letsapo Bokang © 2025 | CyberSquad President 2025/2026 | Cybersecurity Specialist <span class="shield-icon"><i class="fas fa-shield-alt"></i></span></p>
-</footer>
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-user-secret"></i> About</a></li>
+                <li><a href="projects.html"><i class="fas fa-code"></i> Projects</a></li>
+                <li><a href="contact.html"><i class="fas fa-terminal"></i> Contact</a></li>
+                <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                <li><a href="meetings-attended.html"><i class="fas fa-calendar-check"></i> Meetings</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Leadership Achievement -->
+        <div class="presidency-card">
+            <div class="presidency-card-content">
+                <div class="presidency-icon"><i class="fas fa-crown"></i></div>
+                <h3>Appointed CyberSquad President 2025/2026</h3>
+                <img src="structure.jpeg" alt="CyberSquad Presidential Structure" class="presidency-image">
+                <p>Honored to be appointed as the President of CyberSquad for the academic year 2025/2026, leading initiatives to promote cybersecurity awareness and technical excellence among students. Responsible for coordinating events, workshops, and mentoring programs to build a strong cybersecurity community.</p>
+            </div>
+        </div>
+
+        <!-- Mentoring Achievements -->
+        <div class="achievements-section">
+            <h2 class="section-title">Mentoring Achievements</h2>
+
+            <div class="mentoring-highlight">
+                <h3>Code4Health 2025 - 1st Place Winners</h3>
+                <p>Successfully mentored <strong>Innovation Minds</strong>, a team of high school students from Lancer's Gap High School, who won <strong>1st Prize ($300)</strong> in the Code4Health 2025 competition organized by Eclipse Foundation and Girls Coding Academy.</p>
+
+                <div class="image-grid">
+                    <img src="hack4healthpost.jpg" alt="Code4Health Competition Info" class="grid-image">
+                    <img src="hack4health2.jpg" alt="Innovation Minds Winning Team" class="grid-image">
+                    <img src="hack4health3.jpeg" alt="Code4Health Event" class="grid-image">
+                </div>
+
+                <p>The competition focused on developing innovative solutions for health and wellness, and my mentees demonstrated exceptional creativity and technical skills in their winning project.</p>
+            </div>
+
+            <div class="mentoring-highlight">
+                <h3>Mandela Day Coding Challenge 2025</h3>
+                <p>Mentored multiple student teams in the annual Mandela Day Coding Challenge, fostering problem-solving skills and computational thinking among young coders.</p>
+
+                <div class="image-grid">
+                    <img src="mandela1.jpeg" alt="Mandela Day Challenge Workshop" class="grid-image">
+                    <img src="mandela2.jpeg" alt="Student Projects Presentation" class="grid-image">
+                    <img src="mandela3.jpeg" alt="Challenge Winners" class="grid-image">
+                </div>
+
+                <p>Guided students through project development, debugging techniques, and presentation skills, resulting in several teams reaching the finals of the competition.</p>
+            </div>
+        </div>
+
+        <!-- Special Events -->
+        <div class="achievements-section">
+            <h2 class="section-title">Special Events & Conferences</h2>
+
+            <div class="event-highlight">
+                <h3>DevFest 2025 - Google Developer Groups</h3>
+                <p>Attended DevFest 2025 held at Kick4Life Hall, featuring workshops on modern web technologies, cloud computing, and AI/ML applications.</p>
+
+                <div class="image-grid">
+                    <img src="devfest1.jpeg" alt="DevFest Main Session" class="grid-image">
+                    <img src="devfest2.jpeg" alt="Google Technologies Workshop" class="grid-image">
+                    <img src="devfest3.jpeg" alt="Networking at DevFest" class="grid-image">
+                </div>
+
+                <p>Connected with Google Developers Experts, participated in hands-on coding sessions, and learned about the latest Google technologies and developer tools.</p>
+            </div>
+
+            <div class="event-highlight">
+                <h3>Science Festival 2025 - Lehakoe Club</h3>
+                <p>Participated in the annual Science Festival showcasing innovative projects in STEM fields, with focus on cybersecurity demonstrations and tech education.</p>
+
+                <div class="image-grid">
+                    <img src="sciencefestival1.jpeg" alt="Science Festival Exhibition" class="grid-image">
+                    <img src="sciencefestival2.jpeg" alt="Cybersecurity Demo" class="grid-image">
+                    <div class="grid-image placeholder-image">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                </div>
+
+                <p>Engaged with young scientists, presented cybersecurity awareness materials, and promoted STEM education to secondary school students.</p>
+            </div>
+        </div>
+
+        <!-- Meetings Attended -->
+        <div class="achievements-section">
+            <h2 class="section-title">Meetings & Workshops Attended</h2>
+            <div class="meetings-grid">
+                <div class="meeting-card">
+                    <div class="meeting-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Dev Hackathon 4 Hour Coding Challenge</h3>
+                    <p>Participated in an intense 4-hour coding challenge that tested problem-solving skills, algorithmic thinking, and rapid prototyping under time pressure.</p>
+
+                    <div class="image-grid">
+                        <img src="devcode.jpg" alt="Hackathon Kickoff" class="grid-image">
+                        <img src="devcode2.jpg" alt="Coding Session" class="grid-image">
+                        <div class="grid-image placeholder-image">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                    </div>
+
+                    <a href="https://web.facebook.com/share/p/YOUR_FACEBOOK_LINK_HERE/" class="meeting-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-external-link-alt"></i> View Challenge Details
+                    </a>
+                </div>
+
+                <div class="meeting-card">
+                    <div class="meeting-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Cybersecurity Awareness Workshop</h3>
+                    <p>Attended an intensive workshop on modern cybersecurity threats and defense strategies.</p>
+
+                    <div class="image-grid">
+                        <div class="grid-image placeholder-image"><i class="fas fa-shield-alt"></i></div>
+                        <div class="grid-image placeholder-image"><i class="fas fa-user-secret"></i></div>
+                        <div class="grid-image placeholder-image"><i class="fas fa-users"></i></div>
+                    </div>
+
+                    <a href="https://web.facebook.com/share/p/18FtBKR1Nu/" class="meeting-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-external-link-alt"></i> View Event Details
+                    </a>
+                </div>
+
+                <div class="meeting-card">
+                    <div class="meeting-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>RSL Hackathon 2025 Competition</h3>
+                    <p>Competed to develop innovative solutions for Revenue Service Lesotho's Refund Payment System.</p>
+
+                    <div class="image-grid">
+                        <img src="RSL1.jpeg" alt="Hackathon Opening" class="grid-image">
+                        <img src="RSL2.jpeg" alt="Team Working Session" class="grid-image">
+                        <img src="RSL3.jpeg" alt="Final Presentation" class="grid-image">
+                    </div>
+
+                    <a href="https://web.facebook.com/share/p/1FGQSfDToQ/" class="meeting-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-external-link-alt"></i> View Competition Details
+                    </a>
+                </div>
+
+                <div class="meeting-card">
+                    <div class="meeting-icon"><i class="fas fa-users"></i></div>
+                    <h3>Limkokwing Cybersecurity Community</h3>
+                    <p>Helped establish a cybersecurity community to educate students about digital security and cybercrime prevention.</p>
+
+                    <div class="image-grid">
+                        <div class="grid-image placeholder-image"><i class="fas fa-user-friends"></i></div>
+                        <div class="grid-image placeholder-image"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div class="grid-image placeholder-image"><i class="fas fa-network-wired"></i></div>
+                    </div>
+
+                    <a href="https://www.facebook.com/61573200372027/posts/pfbid02v7RXtMZZ2AypkYgKEiLaheHSycfTM1TGdMzjKEy5mZGZy6ZAGGV8k8xdw7QFnVUjl/?app=fbl" class="meeting-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-info-circle"></i> Community Initiative
+                    </a>
+                </div>
+
+                <div class="meeting-card">
+                    <div class="meeting-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Universal Acceptance Day Lesotho 2025</h3>
+                    <p>Engaged with ISOC Lesotho, LCA, and ICANN at Victory Hall to promote digital inclusivity and awareness of multilingual domain names.</p>
+
+                    <div class="image-grid">
+                        <img src="Universal1.jpeg" alt="Opening Ceremony" class="grid-image">
+                        <img src="Universal2.jpeg" alt="Panel Discussion" class="grid-image">
+                        <img src="Universal3.jpeg" alt="Networking Session" class="grid-image">
+                    </div>
+
+                    <a href="https://web.facebook.com/story.php?story_fbid=pfbid02FCRHBBwMJzvwRuKh4GbAoYo5TyUu2mHADaLojdSxxZUEfTbCr7VW9UKiU4QF5rGfl&id=61550515232529&mibextid=Nif5oz" class="meeting-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-external-link-alt"></i> View Highlights
+                    </a>
+                </div>
+
+                <div class="meeting-card">
+                    <div class="meeting-icon"><i class="fas fa-female"></i></div>
+                    <h3>International Women's Day 2025</h3>
+                    <p>Participated in the event organized by Women Techmakers Ambassador Thabang Pinyane to celebrate women in tech and promote gender equality in STEM fields.</p>
+
+                    <div class="image-grid">
+                        <img src="humaninTech1.jpeg" alt="Keynote Speech" class="grid-image">
+                        <img src="humaninTech2.jpeg" alt="Women in Tech Panel" class="grid-image">
+                        <div class="grid-image placeholder-image"><i class="fas fa-female"></i></div>
+                    </div>
+
+                    <a href="https://web.facebook.com/story.php?story_fbid=pfbid02W6U6Xw8KZLu3B66KdvMBF7mrc7zht8L6q6aQ4RAxZZjEfKxUe9bnAfoVWtjDKPyWl&id=61550515232529&mibextid=Nif5oz" class="meeting-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-external-link-alt"></i> View Celebration
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- === TERMINAL CALLOUT === -->
+        <div class="terminal-callout">
+            <div class="tc-icon"><i class="fas fa-terminal"></i></div>
+            <div class="tc-body">
+                <h4>Explore in the Terminal</h4>
+                <p>Run <code style="color: var(--matrix-green);">roles</code> or <code style="color: var(--matrix-green);">about</code> in the homepage terminal to see the full profile behind these achievements.</p>
+            </div>
+            <a href="index.html" class="tc-btn"><i class="fas fa-play"></i> Open Terminal</a>
+        </div>
+    </main>
+
+    <footer>
+        <p class="cyber-footer">Letsapo Bokang © 2025 | CyberSquad President 2025/2026 | Cybersecurity Specialist <span class="shield-icon"><i class="fas fa-shield-alt"></i></span></p>
+    </footer>
+
+    <!-- === CANVAS BINARY RAIN === -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('binaryCanvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            const columns = Math.floor(width / 18);
+            const drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = Math.random() * -height;
+            }
+
+            function draw() {
+                ctx.fillStyle = 'rgba(10, 10, 18, 0.08)';
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.fillStyle = 'rgba(0, 255, 136, 0.45)';
+                ctx.font = '15px Share Tech Mono, monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = Math.random() > 0.5 ? '1' : '0';
+                    const x = i * 18;
+                    const y = drops[i];
+
+                    ctx.fillText(text, x, y);
+
+                    if (y > height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+
+                    drops[i] += 1.2;
+                }
+
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+        })();
+    </script>
 </body>
 </html>
