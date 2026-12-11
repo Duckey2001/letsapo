@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>📡 Contact | Letsapo Bokang - Cybersecurity Specialist</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
             --neon-blue: #00f0ff;
@@ -13,6 +13,8 @@
             --matrix-green: #00ff88;
             --dark-bg: #0a0a12;
             --terminal-bg: rgba(10, 10, 18, 0.9);
+            --gold: #ffd700;
+            --danger: #ff5f56;
             --glow: 0 0 15px;
         }
 
@@ -28,6 +30,18 @@
                 radial-gradient(circle at 90% 80%, rgba(189, 0, 255, 0.05) 0%, transparent 20%);
             overflow-x: hidden;
             min-height: 100vh;
+            position: relative;
+        }
+
+        #binaryCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.55;
         }
 
         /* === CYBER-HEADER WITH ANIMATED GLOW === */
@@ -35,7 +49,7 @@
             background: rgba(10, 10, 18, 0.8);
             border-bottom: 1px solid var(--neon-blue);
             box-shadow: var(--glow) var(--neon-blue);
-            padding: 1.5rem 0;
+            padding: 1.5rem 0 1rem;
             text-align: center;
             position: relative;
             z-index: 10;
@@ -66,11 +80,96 @@
             }
         }
 
-        /* === CYBER NAVIGATION (HOVER GLOW EFFECT) === */
+        /* === UNIFIED ROLE BADGES === */
+        .role-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1.2rem auto 0.5rem;
+            max-width: 1000px;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 50px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            cursor: default;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(10, 10, 18, 0.75);
+            backdrop-filter: blur(6px);
+            animation: badgeFloat 4s ease-in-out infinite;
+        }
+
+        .role-badge:nth-child(2n) { animation-delay: 0.3s; }
+        .role-badge:nth-child(3n) { animation-delay: 0.7s; }
+        .role-badge:nth-child(5n) { animation-delay: 1.1s; }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .role-badge::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--badge-color, var(--matrix-green)), transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.85;
+        }
+
+        .role-badge:hover {
+            transform: translateY(-7px) scale(1.06);
+            box-shadow: 0 0 20px var(--badge-color, var(--matrix-green)), 0 0 50px rgba(0, 240, 255, 0.12);
+            border-color: var(--badge-color, var(--matrix-green));
+        }
+
+        .role-badge i {
+            font-size: 0.95rem;
+            color: var(--badge-color, var(--matrix-green));
+            filter: drop-shadow(0 0 5px var(--badge-color, var(--matrix-green)));
+        }
+
+        .role-badge .role-text {
+            background: linear-gradient(90deg, #fff, var(--badge-color, var(--matrix-green)));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Individual badge colors */
+        .rb-it { --badge-color: #00f0ff; }
+        .rb-cyber { --badge-color: #00ff88; }
+        .rb-ethical { --badge-color: #bd00ff; }
+        .rb-pentest { --badge-color: #ff5f56; }
+        .rb-mobile-app { --badge-color: #ffd700; }
+        .rb-mobile-sec { --badge-color: #ff8c00; }
+        .rb-fintech { --badge-color: #00c8ff; }
+        .rb-web3 { --badge-color: #e056fd; }
+
+        /* === CYBER NAVIGATION === */
         nav ul {
             list-style: none;
             padding: 0;
-            margin: 1.5rem 0 0;
+            margin: 1.2rem 0 0;
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
@@ -89,12 +188,19 @@
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         nav ul li a:hover {
             background: rgba(0, 240, 255, 0.1);
             box-shadow: 0 0 15px var(--neon-blue);
             transform: translateY(-3px);
+        }
+
+        nav ul li a i {
+            color: var(--matrix-green);
         }
 
         nav ul li a::before {
@@ -131,6 +237,8 @@
             max-width: 800px;
             margin: 3rem auto;
             padding: 0 2rem;
+            position: relative;
+            z-index: 2;
         }
 
         .cyber-contact {
@@ -201,6 +309,7 @@
             margin-right: 1rem;
             border: 1px solid var(--neon-blue);
             transition: all 0.3s ease;
+            flex-shrink: 0;
         }
 
         .contact-list li:hover .contact-icon {
@@ -236,6 +345,84 @@
             margin-top: 0.2rem;
         }
 
+        /* === TERMINAL CALLOUT === */
+        .terminal-callout {
+            margin-top: 2.5rem;
+            padding: 1.5rem;
+            border: 1px dashed var(--neon-blue);
+            border-radius: 8px;
+            background: rgba(0, 240, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            transition: all 0.3s ease;
+        }
+
+        .terminal-callout:hover {
+            background: rgba(0, 240, 255, 0.08);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+        }
+
+        .terminal-callout .tc-icon {
+            font-size: 2.2rem;
+            color: var(--matrix-green);
+            filter: drop-shadow(0 0 8px var(--matrix-green));
+        }
+
+        .terminal-callout .tc-body {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .terminal-callout h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin: 0 0 0.3rem 0;
+            font-size: 1.1rem;
+        }
+
+        .terminal-callout p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .terminal-callout .tc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 6px;
+            background: var(--matrix-green);
+            color: #0a0a12;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .terminal-callout .tc-btn:hover {
+            filter: brightness(1.15);
+            box-shadow: 0 0 20px var(--matrix-green);
+            transform: translateY(-2px);
+        }
+
+        /* === SECURITY BADGE === */
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--matrix-green);
+            border-radius: 20px;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            color: var(--matrix-green);
+            margin-top: 1rem;
+        }
+
         /* === FOOTER (ANIMATED SHIELD) === */
         footer {
             background: rgba(10, 10, 18, 0.8);
@@ -244,6 +431,8 @@
             text-align: center;
             padding: 1.5rem;
             margin-top: 3rem;
+            position: relative;
+            z-index: 2;
         }
 
         .cyber-footer {
@@ -266,6 +455,17 @@
         @keyframes rotate {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
+        }
+
+        /* === ACCESSIBILITY: REDUCED MOTION === */
+        @media (prefers-reduced-motion: reduce) {
+            .cyber-title,
+            .role-badge,
+            .shield-icon,
+            nav ul li a::before {
+                animation: none !important;
+            }
+            #binaryCanvas { display: none; }
         }
 
         /* === RESPONSIVE DESIGN === */
@@ -292,6 +492,16 @@
                 margin-right: 0;
                 margin-bottom: 0.5rem;
             }
+
+            .role-badge {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .terminal-callout {
+                flex-direction: column;
+                text-align: center;
+            }
         }
 
         @media (max-width: 480px) {
@@ -306,8 +516,31 @@
     </style>
 </head>
 <body>
+    <!-- === CANVAS BINARY RAIN === -->
+    <canvas id="binaryCanvas" aria-hidden="true"></canvas>
+
     <header>
         <h1 class="cyber-title">CONTACT ME</h1>
+
+        <!-- === UNIFIED ROLE BADGES === -->
+        <div class="role-badges">
+            <span class="role-badge rb-it"><i class="fas fa-network-wired"></i><span class="role-text">IT Specialist</span></span>
+            <span class="role-badge rb-cyber"><i class="fas fa-user-shield"></i><span class="role-text">Cybersecurity Professional</span></span>
+            <span class="role-badge rb-ethical"><i class="fas fa-user-secret"></i><span class="role-text">Ethical Hacker</span></span>
+            <span class="role-badge rb-pentest"><i class="fas fa-bug"></i><span class="role-text">Penetration Tester</span></span>
+            <span class="role-badge rb-mobile-app"><i class="fas fa-mobile-alt"></i><span class="role-text">Mobile App Developer</span></span>
+            <span class="role-badge rb-mobile-sec"><i class="fas fa-lock"></i><span class="role-text">Mobile Security</span></span>
+            <span class="role-badge rb-fintech"><i class="fas fa-coins"></i><span class="role-text">FinTech Specialist</span></span>
+            <span class="role-badge rb-web3"><i class="fas fa-cubes"></i><span class="role-text">Web3 Tech Specialist</span></span>
+        </div>
+
+        <div>
+            <div class="security-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Session • Tools Restricted</span>
+            </div>
+        </div>
+
         <nav>
             <ul>
                 <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
@@ -315,7 +548,7 @@
                 <li><a href="projects.html"><i class="fas fa-code"></i> Projects</a></li>
                 <li><a href="contact.html"><i class="fas fa-terminal"></i> Contact</a></li>
                 <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a></li>
-                 <li><a href="meetings-attended.html"><i class="fas fa-calendar-check"></i> Meetings</a></li>
+                <li><a href="meetings-attended.html"><i class="fas fa-calendar-check"></i> Meetings</a></li>
             </ul>
         </nav>
     </header>
@@ -332,7 +565,7 @@
                         <i class="fab fa-facebook-f"></i>
                     </div>
                     <div class="contact-text">
-                        <a href="https://www.facebook.com/letsapo.bokang" target="_blank">Facebook</a>
+                        <a href="https://www.facebook.com/letsapo.bokang" target="_blank" rel="noopener noreferrer">Facebook</a>
                         <span>Connect with me on Facebook</span>
                     </div>
                 </li>
@@ -343,8 +576,8 @@
                         <i class="fab fa-whatsapp"></i>
                     </div>
                     <div class="contact-text">
-                        <a href="https://wa.me/26657620256" target="_blank">+266 57620256</a> | 
-                        <a href="https://wa.me/26651684904" target="_blank">+266 51684904</a>
+                        <a href="https://wa.me/26657620256" target="_blank" rel="noopener noreferrer">+266 57620256</a> | 
+                        <a href="https://wa.me/26651684904" target="_blank" rel="noopener noreferrer">+266 51684904</a>
                         <span>Message me on WhatsApp</span>
                     </div>
                 </li>
@@ -355,7 +588,7 @@
                         <i class="fab fa-linkedin-in"></i>
                     </div>
                     <div class="contact-text">
-                        <a href="https://www.linkedin.com/in/bokang-letsapo-68460029a" target="_blank">LinkedIn</a>
+                        <a href="https://www.linkedin.com/in/bokang-letsapo-68460029a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <span>View my professional profile</span>
                     </div>
                 </li>
@@ -371,6 +604,16 @@
                     </div>
                 </li>
             </ul>
+
+            <!-- === TERMINAL CALLOUT === -->
+            <div class="terminal-callout">
+                <div class="tc-icon"><i class="fas fa-terminal"></i></div>
+                <div class="tc-body">
+                    <h4>Explore in the Terminal</h4>
+                    <p>Try my interactive Kali terminal on the homepage — run <code style="color: var(--matrix-green);">contact</code> to see this info, or <code style="color: var(--matrix-green);">hack</code> for a mock intrusion demo.</p>
+                </div>
+                <a href="index.html" class="tc-btn"><i class="fas fa-play"></i> Open Terminal</a>
+            </div>
         </section>
     </main>
 
@@ -380,48 +623,53 @@
         </p>
     </footer>
 
-    <!-- Optional: Floating Binary Background Effect -->
+    <!-- === CANVAS BINARY RAIN === -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const binaryChars = ['0', '1'];
-            const container = document.createElement('div');
-            container.style.position = 'fixed';
-            container.style.top = '0';
-            container.style.left = '0';
-            container.style.width = '100%';
-            container.style.height = '100%';
-            container.style.pointerEvents = 'none';
-            container.style.zIndex = '-1';
-            container.style.overflow = 'hidden';
-            document.body.appendChild(container);
+        (function() {
+            const canvas = document.getElementById('binaryCanvas');
+            if (!canvas) return;
 
-            for (let i = 0; i < 50; i++) {
-                const binary = document.createElement('div');
-                binary.style.position = 'absolute';
-                binary.style.color = `rgba(0, 255, 136, ${Math.random() * 0.2 + 0.1})`;
-                binary.style.fontSize = `${Math.random() * 12 + 10}px`;
-                binary.style.left = `${Math.random() * 100}vw`;
-                binary.style.top = `${Math.random() * 100}vh`;
-                binary.style.animation = `fall ${Math.random() * 10 + 5}s linear infinite`;
-                binary.style.animationDelay = `${Math.random() * 5}s`;
-                
-                let text = '';
-                for (let j = 0; j < 10; j++) {
-                    text += binaryChars[Math.floor(Math.random() * 2)] + ' ';
-                }
-                binary.textContent = text;
-                container.appendChild(binary);
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            const columns = Math.floor(width / 18);
+            const drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = Math.random() * -height;
             }
 
-            const style = document.createElement('style');
-            style.textContent = `
-                @keyframes fall {
-                    0% { transform: translateY(-100px); }
-                    100% { transform: translateY(calc(100vh + 100px)); }
+            function draw() {
+                ctx.fillStyle = 'rgba(10, 10, 18, 0.08)';
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.fillStyle = 'rgba(0, 255, 136, 0.45)';
+                ctx.font = '15px Share Tech Mono, monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = Math.random() > 0.5 ? '1' : '0';
+                    const x = i * 18;
+                    const y = drops[i];
+
+                    ctx.fillText(text, x, y);
+
+                    if (y > height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+
+                    drops[i] += 1.2;
                 }
-            `;
-            document.head.appendChild(style);
-        });
+
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+        })();
     </script>
 </body>
 </html>
